@@ -55,6 +55,7 @@ The index page at `/` links to every example's docs.
 | 30 | `30_dependency_caching.py` | Dependency caching: `use_cache=False`, fresh values vs shared sessions |
 | 31 | `31_pagination.py` | Offset pagination: `skip` / `limit` with `Query` bounds, total + `has_more` envelope, 404 for a missing item |
 | 32 | `32_async_sync.py` | Async vs sync endpoints: `def` in the threadpool, `async def` on the event loop, `run_in_threadpool` for blocking calls |
+| 33 | `33_api_versioning.py` | API versioning: /v1 and /v2 mounts, one shared store, Deprecation + Sunset headers on v1, v1 POST 410 Gone |
 
 
 Generated at runtime and ignored by git: `database.db` (17), `log.txt` (21), `.uploads/` (09).
