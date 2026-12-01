@@ -57,6 +57,6 @@ The index page at `/` links to every example's docs.
 | 32 | `32_async_sync.py` | Async vs sync endpoints: `def` in the threadpool, `async def` on the event loop, `run_in_threadpool` for blocking calls |
 | 33 | `33_api_versioning.py` | API versioning: /v1 and /v2 mounts, one shared store, Deprecation + Sunset headers on v1, v1 POST 410 Gone |
 | 34 | `34_api_route_timing.py` | Custom APIRoute: per-request timing header + slow-request logging |
-
+| 35 | `35_webhook_signatures.py` | Webhook signatures:  HMAC-SHA256 over the raw body, `compare_digest`, timestamp replay window, 401 / 400 / 422 |
 
 Generated at runtime and ignored by git: `database.db` (17), `log.txt` (21), `.uploads/` (09).
