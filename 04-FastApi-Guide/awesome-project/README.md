@@ -59,5 +59,6 @@ The index page at `/` links to every example's docs.
 | 34 | `34_api_route_timing.py` | Custom APIRoute: per-request timing header + slow-request logging |
 | 35 | `35_webhook_signatures.py` | Webhook signatures:  HMAC-SHA256 over the raw body, `compare_digest`, timestamp replay window, 401 / 400 / 422 |
 | 36 | `36_background_tasks_register.py` | Background tasks, the production pattern: 202 + task id, pollable status, task records its own failure, welcome email + audit log |
+| 37 | `37_stream_csv_export.py` | Streaming a CSV export with `StreamingResponse`: row-by-row generation, flat memory, `Content-Disposition` download, validate before you stream, chunked-text demo |
 
 Generated at runtime and ignored by git: `database.db` (17), `log.txt` (21), `.uploads/` (09).
