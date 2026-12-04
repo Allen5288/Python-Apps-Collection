@@ -60,5 +60,6 @@ The index page at `/` links to every example's docs.
 | 35 | `35_webhook_signatures.py` | Webhook signatures:  HMAC-SHA256 over the raw body, `compare_digest`, timestamp replay window, 401 / 400 / 422 |
 | 36 | `36_background_tasks_register.py` | Background tasks, the production pattern: 202 + task id, pollable status, task records its own failure, welcome email + audit log |
 | 37 | `37_stream_csv_export.py` | Streaming a CSV export with `StreamingResponse`: row-by-row generation, flat memory, `Content-Disposition` download, validate before you stream, chunked-text demo |
+| 38 | `38_request_id_logging.py` | Request id + structured JSON logging middleware: `X-Request-Id` echoed back, `uuid4` when absent, one JSON line per request (method, path, status, duration_ms), per-request logger via `contextvar` |
 
 Generated at runtime and ignored by git: `database.db` (17), `log.txt` (21), `.uploads/` (09).
