@@ -8,10 +8,12 @@ and adds browser-friendly CORS with exposed headers (ETag, X-Request-Id, Retry-A
 from __future__ import annotations
 
 import importlib
+import importlib.util
 import json
 import os
 import sys
 import time
+import types
 from collections import deque
 from contextlib import AsyncExitStack, asynccontextmanager
 from pathlib import Path
@@ -28,7 +30,7 @@ os.environ.setdefault("FASTAPI_ENV", "development")
 
 # Allowlist only stateless / bounded FastAPI guide modules for public Cloud Run hosting.
 # Excludes disk uploaders (09), WebSockets (28), SQLite writers (17), and blocking sleeps (32).
-SAFE_SHOWCASE_MODULES = frozenset({"27", "31", "33", "35", "36", "37", "38", "39"})
+SAFE_SHOWCASE_MODULES = frozenset({"27", "31", "33", "35", "36", "37", "38", "39", "40"})
 
 MAX_BODY_BYTES = int(os.environ.get("MAX_BODY_BYTES", str(32 * 1024)))
 RATE_LIMIT_WINDOW_SEC = int(os.environ.get("RATE_LIMIT_WINDOW_SEC", "60"))
@@ -45,6 +47,35 @@ if str(GUIDE_DIR) not in sys.path:
     sys.path.insert(0, str(GUIDE_DIR))
 
 
+def _ensure_pytest_shim():
+    """Provide a no-op pytest stub only when pytest is absent in slim production containers."""
+    if "pytest" in sys.modules:
+        return
+    try:
+        if importlib.util.find_spec("pytest") is not None:
+            return
+    except (ImportError, ValueError):
+        # find_spec raises ValueError if sys.modules["pytest"] was explicitly blocked (e.g., tests)
+        # or ImportError if a custom MetaPathFinder blocks pytest
+        pass
+
+    shim = types.ModuleType("pytest")
+
+    def _noop_decorator(*args, **kwargs):
+        if len(args) == 1 and callable(args[0]) and not kwargs:
+            return args[0]
+        return lambda func: func
+
+    class _MarkShim:
+        def __getattr__(self, _name):
+            return lambda *a, **kw: (lambda func: func)
+
+    shim.fixture = _noop_decorator
+    shim.mark = _MarkShim()
+    shim.raises = lambda *a, **kw: None
+    sys.modules["pytest"] = shim
+
+
 def _reset_guardrails():
     _ip_hits.clear()
     _write_hits.clear()
@@ -52,6 +83,7 @@ def _reset_guardrails():
 
 
 def discover_guide_examples():
+    _ensure_pytest_shim()
     examples = []
     skipped = []
     local_only = []
@@ -261,6 +293,18 @@ class ShowcaseSafetyMiddleware:
             if len(getattr(mod33, "STORE", [])) >= 50:
                 await _send_json_error(send, 429, "Showcase demo capacity reached (50 products)")
                 return
+        elif method == "POST" and path == "/guide/40/orders":
+            mod40 = MOUNTED_MODULES.get("40")
+            if (
+                len(getattr(mod40, "ORDERS", {})) >= 50
+                or len(getattr(mod40, "IDEMPOTENCY", {})) >= 100
+            ):
+                await _send_json_error(
+                    send,
+                    429,
+                    "Showcase demo capacity reached (50 orders / 100 keys)",
+                )
+                return
 
         received_bytes = 0
 
@@ -320,7 +364,7 @@ app.add_middleware(
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
-    expose_headers=["ETag", "X-Request-Id", "Retry-After", "Content-Disposition", "X-Process-Time"],
+    expose_headers=["ETag", "X-Request-Id", "Retry-After", "Content-Disposition", "X-Process-Time", "Idempotency-Replayed"],
 )
 
 for ex in EXAMPLES:

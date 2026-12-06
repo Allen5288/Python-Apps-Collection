@@ -30,6 +30,21 @@ jobs:
           pip install -r showcase-backend/requirements.txt pytest
       - name: Run Python Showcase Gateway tests
         run: python -m pytest showcase-backend/test_gateway.py -v
+      - name: Verify production import without pytest (0 skipped modules)
+        run: |
+          python -c "
+          import importlib.abc, sys
+          from importlib import import_module
+          class BlockPytest(importlib.abc.MetaPathFinder):
+              def find_spec(self, name, path, target=None):
+                  if name == 'pytest' or name.startswith('pytest.'):
+                      raise ImportError('no pytest in prod container')
+          sys.meta_path.insert(0, BlockPytest())
+          sys.path.insert(0, '.')
+          gw = import_module('showcase-backend.app')
+          assert len(gw.SKIPPED) == 0, f'Skipped modules: {gw.SKIPPED}'
+          assert len(gw.EXAMPLES) == 9, f'Expected 9 mounted examples, got {len(gw.EXAMPLES)}'
+          "
 
   deploy:
     needs: test
