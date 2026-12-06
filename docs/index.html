@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Interactive Python & FastAPI showcase by Allen Xie — 40 FastAPI production patterns, live GCP Cloud Run gateway, and 3,000-client Banking Domain Analytics dashboard.">
+<link rel="icon" href="data:,">
+<title>Python Apps Collection — FastAPI &amp; Banking Analytics Showcase | Allen Xie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f6f1;--bg-soft:#eeeee6;--surface:#ffffff;--surface2:#eeeee6;--ink:#121613;--ink-2:#3a443d;--muted:#5b655f;
+    --line:#dddcd2;--line-strong:#c6c4b8;--accent:#0a6b4f;--accent-ink:#ffffff;--accent-soft:#dff0e8;
+    --py:#1d5b8c;--py-soft:#e2eef8;--amber:#9a5b13;--amber-soft:#fdf0d5;--danger:#a61b1b;--danger-soft:#fbe8e8;
+    --code-bg:#111714;--code-ink:#d9e8de;--code-dim:#7d8f83;--radius:16px;
+    --shadow:0 1px 2px rgba(18,22,19,.04),0 10px 28px -16px rgba(18,22,19,.12);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e1210;--bg-soft:#141a17;--surface:#171c19;--surface2:#1e2420;--ink:#edf2ee;--ink-2:#c4cec7;--muted:#9aa8a0;
+      --line:#2a332e;--line-strong:#39443d;--accent:#3ecf9b;--accent-ink:#07120c;--accent-soft:#17362b;
+      --py:#68b3ec;--py-soft:#13273b;--amber:#eab354;--amber-soft:#352811;--danger:#f87171;--danger-soft:#3a1717;
+      --code-bg:#080a09;--code-ink:#d9e8de;--code-dim:#7d8f83;
+      --shadow:0 1px 2px rgba(0,0,0,.35),0 14px 32px -18px rgba(0,0,0,.65);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;font-size:16px;line-height:1.58;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+  .serif{font-family:"Source Serif 4",Georgia,serif}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+
+  .topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:60px;flex-wrap:wrap;padding:6px 0}
+  .top-left{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .back-portfolio{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:var(--ink-2);background:var(--surface);border:1px solid var(--line-strong);padding:7px 12px;border-radius:999px;min-height:36px}
+  .back-portfolio:hover{background:var(--surface2);color:var(--ink);text-decoration:none}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.015em;color:var(--ink)}
+  .mark{width:36px;height:36px;border-radius:10px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600}
+  .nav{display:flex;gap:4px;flex-wrap:wrap}
+  .nav a{color:var(--ink-2);font-size:14px;font-weight:600;padding:8px 12px;border-radius:8px;min-height:38px;display:inline-flex;align-items:center}
+  .nav a:hover{background:var(--surface2);color:var(--ink);text-decoration:none}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:9px 16px;border-radius:10px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink)}
+  .btn:hover{background:var(--surface2);text-decoration:none}
+  .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .btn.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .btn.sm{min-height:34px;padding:5px 11px;font-size:12.5px}
+
+  .hero{padding:40px 0 24px}
+  .status-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:18px;font-size:13.5px}
+  .mode-pill{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--amber-soft);color:var(--amber)}
+  .mode-pill.live{background:var(--accent-soft);color:var(--accent)}
+  .api-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .api-bar input{padding:7px 11px;border-radius:8px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);font-family:"IBM Plex Mono",monospace;font-size:12.5px;min-width:250px}
+
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:start}
+  .domain-tag{display:inline-flex;align-items:center;gap:8px;background:var(--py-soft);color:var(--py);font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:999px}
+  h1{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(34px,4.8vw,54px);line-height:1.06;letter-spacing:-.02em;margin:14px 0 14px}
+  h1 em{font-style:italic;color:var(--accent)}
+  .lead{font-size:17.5px;color:var(--ink-2);max-width:640px;margin:0}
+  .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px}
+  .stat strong{font-family:"Source Serif 4",Georgia,serif;font-size:28px;display:block;line-height:1.1}
+  .stat span{font-size:13px;color:var(--muted);font-weight:600}
+
+  .terminal{background:var(--code-bg);color:var(--code-ink);border-radius:var(--radius);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
+  .terminal-head{display:flex;align-items:center;gap:7px;padding:11px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .terminal-head i{width:10px;height:10px;border-radius:50%;background:#3a4740;display:block}
+  .terminal-head span{margin-left:6px;font-size:12px;color:var(--code-dim)}
+  .terminal pre{margin:0;padding:18px;font-size:12.5px;line-height:1.68;white-space:pre-wrap;overflow-x:auto}
+  .terminal b{color:#7ee2b8;font-weight:600}
+
+  .section{padding:34px 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+  .sec-head h2{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(26px,3.2vw,34px);font-weight:600;letter-spacing:-.015em;margin:0}
+  .sec-head p{color:var(--muted);margin:6px 0 0;max-width:660px}
+
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+  .card-top{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+  .tag{font-family:"IBM Plex Mono",monospace;font-size:11.2px;font-weight:600;padding:4px 9px;border-radius:999px;background:var(--surface2);color:var(--ink-2)}
+  .tag.live{background:var(--accent-soft);color:var(--accent)}
+  .tag.py{background:var(--py-soft);color:var(--py)}
+  .card h3{margin:0;font-family:"Source Serif 4",Georgia,serif;font-size:21px;font-weight:600;line-height:1.22}
+  .card p{margin:0;color:var(--ink-2);font-size:14.5px}
+  .stack{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{font-family:"IBM Plex Mono",monospace;font-size:11.5px;border:1px solid var(--line-strong);padding:3px 8px;border-radius:999px;color:var(--ink-2);background:var(--bg)}
+  .path{font-family:"IBM Plex Mono",monospace;font-size:11.5px;background:var(--bg-soft);padding:7px 9px;border-radius:8px;color:var(--ink-2);word-break:break-all}
+  .card-foot{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+
+  /* Labs */
+  .lab-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .lab-tab{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);padding:9px 14px;border-radius:10px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;min-height:42px}
+  .lab-tab.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .lab-panel{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  .lab-panel[hidden]{display:none}
+  .lab-head{background:var(--ink);color:var(--bg);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .lab-head span{font-family:"IBM Plex Mono",monospace;font-size:12px;opacity:.82}
+  .lab-body{padding:20px}
+  .lab-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:18px;align-items:start}
+  .form-box{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+  .field input,.field select,.field textarea{width:100%;padding:9px 12px;border-radius:9px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font:inherit;font-size:14px}
+  .two-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .console-box{background:var(--code-bg);color:var(--code-ink);border-radius:14px;padding:16px;font-family:"IBM Plex Mono",monospace;font-size:12px;line-height:1.65}
+  .console-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.12)}
+  .console-log{max-height:310px;overflow-y:auto;white-space:pre-wrap;word-break:break-word}
+  .log-ok{color:#7ee2b8}
+  .log-warn{color:#f6c46b}
+  .log-err{color:#fca5a5}
+  .log-dim{color:#8da194}
+
+  /* Guide 40 catalog */
+  .guide-controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .guide-controls input{flex:1;min-width:220px;padding:10px 14px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font:inherit}
+  .guide-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-height:340px;overflow-y:auto;padding-right:4px}
+  .guide-item{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px}
+  .guide-item strong{font-family:"IBM Plex Mono",monospace;color:var(--accent);margin-right:6px}
+
+  /* Banking Analytics */
+  .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+  .kpi{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .kpi strong{font-family:"Source Serif 4",Georgia,serif;font-size:24px;display:block}
+  .kpi span{font-size:12.5px;color:var(--muted);font-weight:600}
+  .chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .chart-box{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .bar-row{margin-bottom:10px}
+  .bar-row label{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:4px}
+  .bar-track{height:10px;background:var(--surface2);border-radius:999px;overflow:hidden}
+  .bar-fill{height:100%;background:var(--accent);border-radius:999px;transition:width .3s ease}
+
+  /* Architecture Layers */
+  .layer-row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:12px}
+  .layer-btn{background:var(--bg);border:1px solid var(--line-strong);border-radius:12px;padding:12px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+  .layer-btn.active{background:var(--accent-soft);border-color:var(--accent)}
+  .layer-btn strong{display:block;font-size:13.5px;margin-bottom:4px}
+  .layer-btn span{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--muted)}
+
+  .ext-box{background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:24px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  .ext-box p{margin:6px 0 0;opacity:.82;max-width:650px}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 46px;margin-top:26px;font-size:14px;color:var(--muted)}
+  .switcher{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}
+  .switcher a{padding:6px 12px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);font-weight:600;font-size:13px}
+  .switcher a.current{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+
+  @media (max-width:920px){
+    .hero-grid,.grid-2,.lab-grid,.chart-grid,.guide-list,.kpi-row,.layer-row,.two-fields{grid-template-columns:1fr}
+    .nav{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="top-left">
+      <a class="back-portfolio" href="https://allen5288.github.io/#work">← Portfolio</a>
+      <div class="brand">
+        <div class="mark">PY</div>
+        <div>Python Apps Collection</div>
+      </div>
+    </div>
+    <nav class="nav" aria-label="Page sections">
+      <a href="#projects">Projects</a>
+      <a href="#fastapi-lab">40 FastAPI Patterns</a>
+      <a href="#banking">Banking Analytics</a>
+      <a href="#arch">FastAPI Template</a>
+    </nav>
+    <a class="btn dark sm" href="https://github.com/Allen5288/Python-Apps-Collection" target="_blank" rel="noopener">GitHub Repo ↗</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="status-strip">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span class="mode-pill" id="pyModeBadge">Browser Sandbox (FastAPI Gateway Ready)</span>
+        <span id="pyModeHint" style="color:var(--muted)">Paste your Cloud Run URL or deploy <span class="mono">showcase-backend/deploy-gcp.sh</span></span>
+      </div>
+      <div class="api-bar">
+        <input id="pyApiInput" type="url" placeholder="https://python-apps-showcase-...run.app">
+        <button class="btn sm primary" type="button" id="connectPyBtn">Connect Live GCP</button>
+      </div>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <span class="domain-tag">Python 3.13 · 40 FastAPI Production Patterns · 3,000-Row Banking BI</span>
+        <h1>Production <em>FastAPI patterns</em> &amp; real data analytics, live.</h1>
+        <p class="lead">From token-bucket rate limiting (<span class="mono">429</span>), ETag caching (<span class="mono">304</span>), HMAC-SHA256 webhook verification, CSV streaming, and <span class="mono">X-Request-Id</span> structured JSON logs to a 3,000-client banking analytics pipeline — backed by a scale-to-zero Cloud Run FastAPI gateway.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#fastapi-lab">Test FastAPI Patterns ↓</a>
+          <a class="btn" href="#banking">Explore 3,000-Client Banking BI</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>40</strong><span>FastAPI Guide modules</span></div>
+          <div class="stat"><strong>3,000</strong><span>Banking client records</span></div>
+          <div class="stat"><strong>$0.00</strong><span>Idle Cloud Run cost</span></div>
+        </div>
+      </div>
+
+      <div class="terminal" aria-label="Python repository layout">
+        <div class="terminal-head"><i></i><i></i><i></i><span>python-apps-collection — modules</span></div>
+        <pre><b>Python-Apps-Collection/</b>
+├─ docs/banking-stats.json           ← real 3,000-row dataset metrics
+├─ showcase-backend/app.py           ← mounts /guide/00..39 on Cloud Run
+├─ 01 - Py-MySQL-PowerBI-Banking/    ← $2.01B deposits · $1.77B loans EDA
+├─ 02 - Medical AI Assistant/        ← RAG pipeline (live in AI showcase)
+├─ 03 - FastAPI Basic Structure/     ← API → Service → Model + Alembic
+└─ 04-FastApi-Guide/awesome-project/ ← 27 rate-limit · 35 HMAC · 37 CSV · 39 ETag</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="sec-head">
+      <div>
+        <h2>Repository Projects (<span class="mono">01</span> – <span class="mono">04</span>)</h2>
+        <p>Four substantial Python systems spanning FastAPI engineering, data analytics, clean architecture, and medical RAG.</p>
+      </div>
+    </div>
+    <div class="grid-2">
+      <article class="card">
+        <div class="card-top"><span class="tag py">04-FastApi-Guide</span><span class="tag live">40 Live Endpoints</span></div>
+        <h3>FastAPI Production Handbook (<span class="mono">00</span>–<span class="mono">39</span>)</h3>
+        <p>40 self-contained FastAPI sub-applications mounted in one hub: JWT auth, SQLModel, SSE, WebSockets, rate limiting, HMAC webhooks, streaming CSV, structured logging, and ETag caching.</p>
+        <div class="stack"><span class="chip">FastAPI</span><span class="chip">Pydantic v2</span><span class="chip">Cloud Run Ready</span></div>
+        <div class="path">04-FastApi-Guide/awesome-project/</div>
+        <div class="card-foot"><a class="btn primary sm" href="#fastapi-lab">Open Interactive Playground ↓</a><a class="btn sm" href="https://github.com/Allen5288/Python-Apps-Collection/tree/main/04-FastApi-Guide/awesome-project" target="_blank" rel="noopener">Code ↗</a></div>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><span class="tag py">01 · Data &amp; BI</span><span class="tag live">3,000 Real Records</span></div>
+        <h3>Banking Domain Analytics (Python + MySQL + Power BI)</h3>
+        <p>End-to-end banking portfolio EDA over 3,000 client records ($2.01B deposits, $1.77B loans), examining loyalty tiers, risk weightings 1–5, fee structure, and lending exposure.</p>
+        <div class="stack"><span class="chip">pandas</span><span class="chip">MySQL</span><span class="chip">Power BI</span></div>
+        <div class="path">01 - Py-MySQL-PowerBI-BankingDomain-AnalyticsProject/</div>
+        <div class="card-foot"><a class="btn primary sm" href="#banking">Open Analytics Dashboard ↓</a><a class="btn sm" href="https://github.com/Allen5288/Python-Apps-Collection/tree/main/01%20-%20Py-MySQL-PowerBI-BankingDomain-AnalyticsProject" target="_blank" rel="noopener">Code ↗</a></div>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><span class="tag">03 · Template</span><span class="tag">Clean Architecture</span></div>
+        <h3>FastAPI Basic Structure Project</h3>
+        <p>Production FastAPI skeleton separating API v1 routers, Pydantic schemas, business services, SQLAlchemy models, Alembic migrations, and Docker Compose.</p>
+        <div class="stack"><span class="chip">SQLAlchemy</span><span class="chip">Alembic</span><span class="chip">Docker</span></div>
+        <div class="path">03 - FastAPI Basic Structure Project/</div>
+        <div class="card-foot"><a class="btn primary sm" href="#arch">Inspect Layers ↓</a><a class="btn sm" href="https://github.com/Allen5288/Python-Apps-Collection/tree/main/03%20-%20FastAPI%20Basic%20Structure%20Project" target="_blank" rel="noopener">Code ↗</a></div>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><span class="tag">02 · AI Backend</span><span class="tag live">Live RAG Demo</span></div>
+        <h3>Medical AI Assistant</h3>
+        <p>Python client/server RAG assistant pairing medical document retrieval with structured citation verification and golden-set evaluation.</p>
+        <div class="stack"><span class="chip">Python</span><span class="chip">RAG</span><span class="chip">Evaluation</span></div>
+        <div class="path">02 - Medical AI Assistant/</div>
+        <div class="card-foot"><a class="btn primary sm" href="https://allen5288.github.io/AI-Apps-Collection/#project/medical-rag">Try Live RAG Demo →</a><a class="btn sm" href="https://github.com/Allen5288/Python-Apps-Collection/tree/main/02%20-%20Medical%20AI%20Assistant" target="_blank" rel="noopener">Code ↗</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="fastapi-lab">
+    <div class="sec-head">
+      <div>
+        <h2>FastAPI Production Patterns Lab (<span class="mono">27</span>, <span class="mono">35</span>, <span class="mono">36</span>, <span class="mono">37</span>, <span class="mono">38</span>, <span class="mono">39</span>)</h2>
+        <p>Test 6 production patterns against the live Cloud Run FastAPI gateway (or seamless browser sandbox mirror), plus browse all 40 modules below.</p>
+      </div>
+    </div>
+
+    <div class="lab-tabs" role="tablist">
+      <button class="lab-tab active" type="button" data-lab="rl">27 · Token-Bucket Rate Limit</button>
+      <button class="lab-tab" type="button" data-lab="etag">39 · ETag Caching (304)</button>
+      <button class="lab-tab" type="button" data-lab="hmac">35 · HMAC Webhook Signer</button>
+      <button class="lab-tab" type="button" data-lab="csv">37 · Streaming CSV Export</button>
+      <button class="lab-tab" type="button" data-lab="reqid">38 · Request-ID JSON Logs</button>
+      <button class="lab-tab" type="button" data-lab="bg">36 · Async 202 Background Task</button>
+    </div>
+
+    <div class="lab-panel" id="lab-rl">
+      <div class="lab-head"><strong>27_rate_limiting.py · Token Bucket (5 requests / 10s)</strong><span>GET /guide/27/limited → 200 or 429 Retry-After</span></div>
+      <div class="lab-body lab-grid">
+        <div class="form-box">
+          <p style="margin-top:0;font-size:14px;color:var(--ink-2)">Send requests rapidly to watch the 5-token bucket drain and trip <span class="mono">429 Too Many Requests</span> with a <span class="mono">Retry-After</span> header.</p>
+          <div class="two-fields">
+            <button class="btn primary" type="button" id="rlSingleBtn">▶ Send 1 Request</button>
+            <button class="btn" type="button" id="rlBurstBtn">⚡ Send Burst of 6</button>
+          </div>
+        </div>
+        <div class="console-box"><div class="console-head"><span>RATE LIMIT RESPONSE</span><span id="rlStatus" class="log-dim">Tokens: 5/5</span></div><div class="console-log" id="rlLog">Click “Send Burst of 6” to watch 5 requests pass (200) and the 6th fail cleanly (429).</div></div>
+      </div>
+    </div>
+
+    <div class="lab-panel" id="lab-etag" hidden>
+      <div class="lab-head"><strong>39_response_caching.py · Strong ETag &amp; Conditional 304</strong><span>GET /guide/39/items · If-None-Match</span></div>
+      <div class="lab-body lab-grid">
+        <div class="form-box">
+          <p style="margin-top:0;font-size:14px;color:var(--ink-2)">First request fetches full JSON + <span class="mono">ETag</span>. Second request sends <span class="mono">If-None-Match</span> and gets <span class="mono">304 Not Modified</span> (0 payload bytes). Mutating an item invalidates the version hash.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn primary sm" type="button" id="etagGetBtn">1. GET /items</button>
+            <button class="btn sm" type="button" id="etagMutBtn">2. POST New Item (Invalidate ETag)</button>
+          </div>
+        </div>
+        <div class="console-box"><div class="console-head"><span>CONDITIONAL CACHE TRACE</span><span id="etagStatus" class="log-dim">No ETag cached</span></div><div class="console-log" id="etagLog">Click “1. GET /items” twice in a row to observe 200 → 304 Not Modified.</div></div>
+      </div>
+    </div>
+
+    <div class="lab-panel" id="lab-hmac" hidden>
+      <div class="lab-head"><strong>35_webhook_signatures.py · HMAC-SHA256 + 300s Replay Guard</strong><span>POST /guide/35/webhooks/orders</span></div>
+      <div class="lab-body lab-grid">
+        <div class="form-box">
+          <div class="field"><label for="whPayload">Raw JSON Body</label><input id="whPayload" value='{"event":"order.created","order_id":"ORD-42"}'></div>
+          <div class="field"><label for="whSecret">Shared Secret</label><input id="whSecret" value="dev-secret-change-me"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn primary sm" type="button" data-wh="valid">▶ Valid Signature</button>
+            <button class="btn sm" type="button" data-wh="tamper">Simulate Tampered Body (401)</button>
+            <button class="btn sm" type="button" data-wh="stale">Simulate Stale Timestamp &gt;300s (401)</button>
+          </div>
+        </div>
+        <div class="console-box"><div class="console-head"><span>HMAC-SHA256 VERIFICATION</span><span id="whStatus" class="log-dim">Ready</span></div><div class="console-log" id="whLog">Computes real WebCrypto HMAC-SHA256 over exact raw bytes and verifies constant-time match.</div></div>
+      </div>
+    </div>
+
+    <div class="lab-panel" id="lab-csv" hidden>
+      <div class="lab-head"><strong>37_stream_csv_export.py · Constant-Memory Streaming CSV</strong><span>GET /guide/37/export/orders.csv?min_total=</span></div>
+      <div class="lab-body lab-grid">
+        <div class="form-box">
+          <div class="field"><label for="csvMin">Minimum Order Total ($)</label><input id="csvMin" type="number" value="50" min="0"></div>
+          <div class="two-fields">
+            <button class="btn primary" type="button" id="csvFetchBtn">▶ Stream Preview</button>
+            <button class="btn" type="button" id="csvDlBtn">↓ Download orders.csv</button>
+          </div>
+        </div>
+        <div class="console-box"><div class="console-head"><span>STREAMING RESPONSE</span><span id="csvStatus" class="log-dim">Ready</span></div><div class="console-log" id="csvLog">Filters before streaming and yields CSV rows incrementally with Content-Disposition attachment header.</div></div>
+      </div>
+    </div>
+
+    <div class="lab-panel" id="lab-reqid" hidden>
+      <div class="lab-head"><strong>38_request_id_logging.py · X-Request-Id + ContextVar JSON Logs</strong><span>GET /guide/38/items</span></div>
+      <div class="lab-body lab-grid">
+        <div class="form-box">
+          <div class="field"><label for="ridInput">Custom X-Request-Id (leave blank to auto-generate uuid4)</label><input id="ridInput" placeholder="req-sydney-9812"></div>
+          <button class="btn primary" type="button" id="ridRunBtn">▶ Send Request &amp; Inspect Log</button>
+        </div>
+        <div class="console-box"><div class="console-head"><span>STRUCTURED LOG LINE</span><span id="ridStatus" class="log-dim">Ready</span></div><div class="console-log" id="ridLog">Every log line carries the exact same request_id via Python contextvars without leaking across requests.</div></div>
+      </div>
+    </div>
+
+    <div class="lab-panel" id="lab-bg" hidden>
+      <div class="lab-head"><strong>36_background_tasks_register.py · Pollable 202 Background Task</strong><span>POST /guide/36/register → GET /tasks/{task_id}</span></div>
+      <div class="lab-body lab-grid">
+        <div class="form-box">
+          <div class="two-fields">
+            <div class="field"><label for="bgName">Name</label><input id="bgName" value="Taylor Kim"></div>
+            <div class="field"><label for="bgEmail">Email</label><input id="bgEmail" value="taylor.kim@example.com"></div>
+          </div>
+          <button class="btn primary" type="button" id="bgRunBtn">▶ POST /register (202 + Poll)</button>
+        </div>
+        <div class="console-box"><div class="console-head"><span>TASK STATE MACHINE</span><span id="bgStatus" class="log-dim">Ready</span></div><div class="console-log" id="bgLog">Returns 202 immediately with a task_id, then polls /tasks/{id} from queued → completed (or 409 on duplicate email).</div></div>
+      </div>
+    </div>
+
+    <div style="margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)">
+      <div class="guide-controls">
+        <strong style="align-self:center">Complete 40-Module Catalog (<span class="mono">00</span>–<span class="mono">39</span>)</strong>
+        <input id="guideSearch" type="search" placeholder="Filter 40 modules (e.g. jwt, websocket, sse, pagination, sql, etag)...">
+      </div>
+      <div class="guide-list" id="guideList"></div>
+    </div>
+  </section>
+
+  <section class="section" id="banking">
+    <div class="sec-head">
+      <div>
+        <h2>Banking Domain Analytics Dashboard (<span class="mono">3,000</span> Clients)</h2>
+        <p>Live interactive charts driven by real aggregated metrics from <span class="mono">banking-clients.csv</span> (<span class="mono">docs/banking-stats.json</span>). Filter by Loyalty Tier to compare portfolio risk and lending exposure.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap" id="loyaltyPills">
+        <button class="pill active" type="button" data-tier="ALL">All Tiers (3,000)</button>
+        <button class="pill" type="button" data-tier="Jade">Jade</button>
+        <button class="pill" type="button" data-tier="Gold">Gold</button>
+        <button class="pill" type="button" data-tier="Silver">Silver</button>
+        <button class="pill" type="button" data-tier="Platinum">Platinum</button>
+      </div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi"><strong id="kpiClients">—</strong><span>Clients in view</span></div>
+      <div class="kpi"><strong id="kpiDeposits">—</strong><span>Total bank deposits</span></div>
+      <div class="kpi"><strong id="kpiLoans">—</strong><span>Total bank loans</span></div>
+      <div class="kpi"><strong id="kpiIncome">—</strong><span>Average client income</span></div>
+    </div>
+
+    <div class="chart-grid">
+      <div class="chart-box">
+        <h3 style="margin:0 0 12px;font-size:17px">Deposits vs Bank Loans by Loyalty Tier</h3>
+        <div id="loyaltyChart"></div>
+      </div>
+      <div class="chart-box">
+        <h3 style="margin:0 0 12px;font-size:17px">Portfolio Risk Weighting (1 = Lowest → 5 = Highest) &amp; Fee Mix</h3>
+        <div id="riskChart"></div>
+        <div id="feeSummary" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="arch">
+    <div class="sec-head">
+      <div>
+        <h2>Clean Architecture Template (<span class="mono">03 - FastAPI Basic Structure</span>)</h2>
+        <p>Click any layer to inspect its responsibilities inside the production FastAPI scaffold.</p>
+      </div>
+    </div>
+    <div class="layer-row" id="layerRow">
+      <button class="layer-btn active" type="button" data-layer="api"><strong>1. API Layer</strong><span>app/api/v1/</span></button>
+      <button class="layer-btn" type="button" data-layer="schemas"><strong>2. Schemas</strong><span>app/schemas/</span></button>
+      <button class="layer-btn" type="button" data-layer="services"><strong>3. Services</strong><span>app/services/</span></button>
+      <button class="layer-btn" type="button" data-layer="models"><strong>4. ORM Models</strong><span>app/models/</span></button>
+      <button class="layer-btn" type="button" data-layer="infra"><strong>5. Alembic + Core</strong><span>alembic/ &amp; core/</span></button>
+    </div>
+    <div class="console-box" style="margin-top:12px">
+      <div class="console-log" id="layerDetail">app/api/v1/endpoints/users.py — Thin HTTP controllers handling dependency injection, status codes, and OpenAPI docs without business logic.</div>
+    </div>
+  </section>
+
+  <section class="section" id="add">
+    <div class="ext-box">
+      <div>
+        <h2 class="serif" style="margin:0;font-size:26px">Scale-to-Zero Python Cloud Run Gateway</h2>
+        <p>Deploy <span class="mono">showcase-backend/</span> on <span class="mono">us-central1</span> (`min-instances=0`, `max-instances=2`, `512Mi`) to serve all compatible FastAPI Guide endpoints live on HTTPS.</p>
+      </div>
+      <a class="btn primary" href="https://github.com/Allen5288/Python-Apps-Collection/tree/main/showcase-backend" target="_blank" rel="noopener">Inspect Cloud Run App ↗</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>Explore all 8 collection showcases</strong>
+    <div class="switcher">
+      <a href="https://allen5288.github.io/">← Main Portfolio</a>
+      <a href="https://allen5288.github.io/AI-Apps-Collection/">AI &amp; RAG</a>
+      <a href="https://allen5288.github.io/AWS-Apps-Collection/">AWS</a>
+      <a href="https://allen5288.github.io/Azure-Apps-Collection/">Azure</a>
+      <a href="https://allen5288.github.io/GCP-Apps-Collection/">GCP</a>
+      <a href="https://allen5288.github.io/NodeJS-Apps-Collection/">Node.js</a>
+      <a class="current" href="https://allen5288.github.io/Python-Apps-Collection/">Python</a>
+      <a href="https://allen5288.github.io/React-Apps-Collection/">React</a>
+      <a href="https://allen5288.github.io/Devops-Apps-Collection/">DevOps</a>
+    </div>
+    <div>Built by <strong>Allen Xie</strong> (Sydney, Australia) · Source code at <a href="https://github.com/Allen5288/Python-Apps-Collection" target="_blank" rel="noopener">github.com/Allen5288/Python-Apps-Collection</a></div>
+  </div>
+</footer>
+
+<script>
+const SHOWCASE_CONFIG = { apiBaseUrl: "" };
+
+const GUIDE_MODULES = [
+  ["00", "00_basics.py", "App, path params, Enum, query params, request body"],
+  ["01", "01_query_validation.py", "Query() + Annotated: min/max length, pattern, lists, AfterValidator"],
+  ["02", "02_path_validation.py", "Path(): gt/ge/lt/le numeric and string constraints"],
+  ["03", "03_query_param_models.py", "Pydantic query param models, Field, Literal, forbid extra"],
+  ["04", "04_body.py", "Multiple body params, Body(), embed, nested Pydantic models"],
+  ["05", "05_request_examples.py", "model_config, Field(examples=), openapi_examples"],
+  ["06", "06_cookie_header.py", "Cookie(), Header(), cookie/header models, response cookies"],
+  ["07", "07_response_status.py", "status_code, response_model, exclude_unset, dynamic status"],
+  ["08", "08_form_data.py", "Form(), form models, python-multipart, forbid extra"],
+  ["09", "09_files.py", "File(), UploadFile, multiple files, chunked save"],
+  ["10", "10_error_handling.py", "HTTPException, custom headers, overriding exception handlers"],
+  ["11", "11_path_operation_config.py", "OpenAPI tags, summary, deprecated, operation_id, hiding routes"],
+  ["12", "12_jsonable_encoder.py", "jsonable_encoder for datetime, UUID, Decimal, sets"],
+  ["13", "13_dependencies.py", "Depends, sub-dependencies, global deps, yield resource cleanup"],
+  ["14", "14_security_jwt.py", "OAuth2 password flow, Bearer JWT, active/admin guards"],
+  ["15", "15_middleware.py", "@app.middleware('http'), request id, GZipMiddleware"],
+  ["16", "16_cors.py", "CORSMiddleware origins, preflight, browser fetch demo"],
+  ["17", "17_sql_database.py", "SQLModel + SQLite: table/public/create/update CRUD & lifespan"],
+  ["18", "18_bigger_app/", "APIRouter across files, router-level prefix/tags/dependencies"],
+  ["19", "19_stream_json_lines.py", "Stream JSON Lines with AsyncIterable[Model] and yield"],
+  ["20", "20_sse.py", "Server-Sent Events (SSE): EventSourceResponse, ids, retry"],
+  ["21", "21_background_tasks.py", "BackgroundTasks from endpoints & dependencies"],
+  ["22", "22_metadata_docs.py", "Title/version/license, tag metadata, custom /api/docs URL"],
+  ["23", "23_frontend.py", "Serve built SPA bundles with FastAPI frontend helpers"],
+  ["24", "24_static_files.py", "StaticFiles mount, url_for, FileResponse downloads"],
+  ["25", "25_testing/", "pytest + TestClient: parametrize, dependency_overrides, async"],
+  ["26", "26_debugging.py", "uvicorn.run under __main__, IDE launch configs, logging"],
+  ["27", "27_rate_limiting.py", "Token-bucket rate limiting (5 req / 10s), 429 + Retry-After"],
+  ["28", "28_websockets.py", "WebSockets rooms, ConnectionManager, broadcast, disconnect"],
+  ["29", "29_lifespan.py", "@asynccontextmanager lifespan startup/shutdown + state"],
+  ["30", "30_dependency_caching.py", "Depends(use_cache=False) vs shared request-scoped cache"],
+  ["31", "31_pagination.py", "Offset pagination: skip/limit bounds, total + has_more envelope"],
+  ["32", "32_async_sync.py", "def in threadpool vs async def event loop + run_in_threadpool"],
+  ["33", "33_api_versioning.py", "/v1 and /v2 mounts, Deprecation + Sunset headers, 410 Gone"],
+  ["34", "34_api_route_timing.py", "Custom APIRoute subclass adding X-Process-Time header"],
+  ["35", "35_webhook_signatures.py", "HMAC-SHA256 over raw bytes, compare_digest, 300s replay guard"],
+  ["36", "36_background_tasks_register.py", "202 + task_id, pollable status, duplicate 409, failure tracking"],
+  ["37", "37_stream_csv_export.py", "StreamingResponse row-by-row CSV export with Content-Disposition"],
+  ["38", "38_request_id_logging.py", "X-Request-Id middleware + contextvar single-line JSON logs"],
+  ["39", "39_response_caching.py", "Strong ETags, If-None-Match → 304 Not Modified, write invalidation"]
+];
+
+const LAYER_INFO = {
+  api: "app/api/v1/endpoints/users.py — Thin FastAPI route handlers handling Pydantic validation, HTTP status codes, and OpenAPI schema metadata.",
+  schemas: "app/schemas/ — Strict Pydantic v2 input/output contracts separating request payloads from persisted database columns.",
+  services: "app/services/user_service.py — Pure business orchestration decoupled from HTTP transport so logic is cleanly unit-tested.",
+  models: "app/models/ — SQLAlchemy declarative ORM tables inheriting common timestamp & primary-key mixins from base.py.",
+  infra: "alembic/ & app/core/ — Versioned database migrations, JWT security helpers, exception handlers, and structured middleware."
+};
+
+let liveApi = "";
+let bankingData = null;
+let activeTier = "ALL";
+
+// Sandbox states
+let sbTokens = 5, sbLastRefill = Date.now();
+let sbItems = [{ id: 1, name: "Desk Lamp", price: 45 }, { id: 2, name: "Notebook", price: 12 }];
+let sbVersion = 1, cachedEtag = "";
+const sbTasks = new Map();
+const sbEmails = new Set();
+
+function esc(s) { return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c])); }
+function logLine(el, cls, txt) { const d = document.createElement("div"); d.className = cls; d.textContent = txt; el.appendChild(d); el.scrollTop = el.scrollHeight; }
+
+function renderGuideCatalog() {
+  const q = (document.getElementById("guideSearch").value || "").toLowerCase();
+  const list = GUIDE_MODULES.filter((m) => (m[0] + " " + m[1] + " " + m[2]).toLowerCase().includes(q));
+  document.getElementById("guideList").innerHTML = list.map((m) => `
+    <div class="guide-item"><strong>${esc(m[0])}</strong><span class="mono">${esc(m[1])}</span><div style="color:var(--muted);margin-top:3px">${esc(m[2])}</div></div>
+  `).join("");
+}
+
+async function connectPyUrl(raw) {
+  const url = (raw || "").trim().replace(/\/+$/, "");
+  const badge = document.getElementById("pyModeBadge");
+  const hint = document.getElementById("pyModeHint");
+  if (!url) return;
+  try {
+    const res = await fetch(`${url}/health`);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    liveApi = url;
+    badge.textContent = "Live on GCP Cloud Run";
+    badge.classList.add("live");
+    hint.textContent = `Connected to ${url} (${data.mounted_examples} FastAPI modules live)`;
+    const bankRes = await fetch(`${url}/api/banking-summary`);
+    if (bankRes.ok) { bankingData = await bankRes.json(); renderBanking(); }
+  } catch (err) {
+    liveApi = "";
+    badge.textContent = "Browser Sandbox (Fallback)";
+    badge.classList.remove("live");
+    hint.textContent = `Could not reach ${url} (${err.message}) — running browser sandbox.`;
+  }
+}
+
+/* Lab 27: Rate Limit */
+async function hitRateLimited() {
+  const log = document.getElementById("rlLog");
+  const st = document.getElementById("rlStatus");
+  if (liveApi) {
+    const res = await fetch(`${liveApi}/guide/27/limited`);
+    const body = await res.json();
+    const retry = res.headers.get("retry-after");
+    st.textContent = `HTTP ${res.status}${retry ? " · Retry-After: " + retry + "s" : ""}`;
+    logLine(log, res.status === 200 ? "log-ok" : "log-err", `GET /guide/27/limited → ${res.status} ${JSON.stringify(body)}${retry ? " [Retry-After=" + retry + "]" : ""}`);
+    return;
+  }
+  const now = Date.now();
+  sbTokens = Math.min(5, sbTokens + ((now - sbLastRefill) / 1000) * 0.5);
+  sbLastRefill = now;
+  if (sbTokens >= 1) {
+    sbTokens -= 1;
+    st.textContent = `Tokens: ${Math.floor(sbTokens)}/5`;
+    logLine(log, "log-ok", `GET /limited → 200 { "ok": true } (tokens remaining: ${sbTokens.toFixed(1)})`);
+  } else {
+    const wait = ((1 - sbTokens) / 0.5).toFixed(1);
+    st.textContent = `429 Retry-After: ${wait}s`;
+    logLine(log, "log-err", `GET /limited → 429 Too Many Requests [Retry-After: ${wait}s]`);
+  }
+}
+
+/* Lab 39: ETag */
+async function fetchWithEtag() {
+  const log = document.getElementById("etagLog");
+  const st = document.getElementById("etagStatus");
+  if (liveApi) {
+    const headers = cachedEtag ? { "If-None-Match": cachedEtag } : {};
+    const res = await fetch(`${liveApi}/guide/39/items`, { headers });
+    const etag = res.headers.get("etag") || cachedEtag;
+    cachedEtag = etag;
+    st.textContent = `HTTP ${res.status} · ETag ${etag}`;
+    if (res.status === 304) {
+      logLine(log, "log-ok", `GET /guide/39/items (If-None-Match: ${etag}) → 304 Not Modified (0 bytes body!)`);
+    } else {
+      const data = await res.json();
+      logLine(log, "log-dim", `GET /guide/39/items → 200 ETag=${etag} (${data.items.length} items)`);
+    }
+    return;
+  }
+  const hash = `"v${sbVersion}-${sbItems.length}"`;
+  if (cachedEtag === hash) {
+    st.textContent = `304 Not Modified · ${hash}`;
+    logLine(log, "log-ok", `GET /items (If-None-Match: ${hash}) → 304 Not Modified (0 bytes transferred)`);
+  } else {
+    cachedEtag = hash;
+    st.textContent = `200 OK · ETag ${hash}`;
+    logLine(log, "log-dim", `GET /items → 200 OK · ETag: ${hash} · Cache-Control: public, max-age=30 (${sbItems.length} items)`);
+  }
+}
+
+async function mutateEtagItems() {
+  const log = document.getElementById("etagLog");
+  if (liveApi) {
+    await fetch(`${liveApi}/guide/39/items`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: "Coffee Grinder", price: 79 })
+    });
+  } else {
+    sbItems.push({ id: sbItems.length + 1, name: "Coffee Grinder", price: 79 });
+    sbVersion += 1;
+  }
+  logLine(log, "log-warn", `POST /items succeeded → server version bumped (cached ETag ${cachedEtag} is now stale!)`);
+}
+
+/* Lab 35: HMAC Webhook */
+async function computeHmacHex(secret, message) {
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const sig = await crypto.subtle.sign("HMAC", key, enc.encode(message));
+  return Array.from(new Uint8Array(sig)).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function runWebhookTest(mode) {
+  const rawBody = document.getElementById("whPayload").value;
+  const secret = document.getElementById("whSecret").value || "dev-secret-change-me";
+  const log = document.getElementById("whLog");
+  const st = document.getElementById("whStatus");
+  log.innerHTML = "";
+  const hex = await computeHmacHex(secret, rawBody);
+  const sigHeader = "sha256=" + hex;
+  const sentBody = mode === "tamper" ? rawBody + " " : rawBody;
+  const ts = mode === "stale" ? Math.floor(Date.now() / 1000) - 900 : Math.floor(Date.now() / 1000);
+
+  logLine(log, "log-dim", `X-Signature: ${sigHeader}`);
+  logLine(log, "log-dim", `X-Timestamp: ${ts}`);
+
+  if (liveApi) {
+    const res = await fetch(`${liveApi}/guide/35/webhooks/orders`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Signature": sigHeader, "X-Timestamp": String(ts) },
+      body: sentBody
+    });
+    const data = await res.json();
+    st.textContent = "HTTP " + res.status;
+    logLine(log, res.ok ? "log-ok" : "log-err", JSON.stringify(data, null, 2));
+    return;
+  }
+  const recomputed = "sha256=" + (await computeHmacHex("dev-secret-change-me", sentBody));
+  if (sigHeader !== recomputed) {
+    st.textContent = "401 Signature Mismatch";
+    logLine(log, "log-err", `401 { "detail": "signature mismatch — body was changed or secret is wrong" }`);
+  } else if (Math.abs(Math.floor(Date.now() / 1000) - ts) > 300) {
+    st.textContent = "401 Replay Rejected";
+    logLine(log, "log-err", `401 { "detail": "timestamp outside the 5-minute tolerance — possible replay" }`);
+  } else {
+    st.textContent = "200 Verified";
+    logLine(log, "log-ok", `200 { "accepted": true, "verified_with": "hmac.compare_digest" }`);
+  }
+}
+
+/* Lab 37: CSV Stream */
+async function runCsvStream(download) {
+  const minTotal = Number(document.getElementById("csvMin").value || 0);
+  const log = document.getElementById("csvLog");
+  const st = document.getElementById("csvStatus");
+  let csvText = "";
+  if (liveApi) {
+    const res = await fetch(`${liveApi}/guide/37/export/orders.csv?min_total=${minTotal}`);
+    csvText = await res.text();
+    st.textContent = `HTTP ${res.status} · text/csv`;
+  } else {
+    const rows = [
+      ["ORD-101", "2026-12-01", "Flat White + Toast", 18.5],
+      ["ORD-102", "2026-12-02", "Beans 1kg + Filter Papers", 64.0],
+      ["ORD-103", "2026-12-04", "Espresso Grinder Bundle", 249.0],
+      ["ORD-104", "2026-12-05", "Ceramic Pour-Over Kit", 92.0]
+    ].filter((r) => r[3] >= minTotal);
+    csvText = "order_id,date,item,total\n" + rows.map((r) => `${r[0]},${r[1]},"${r[2]}",${r[3].toFixed(2)}`).join("\n");
+    st.textContent = `200 Streamed (${rows.length} rows)`;
+  }
+  log.textContent = csvText;
+  if (download) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csvText], { type: "text/csv" }));
+    a.download = "orders-stream.csv";
+    a.click();
+  }
+}
+
+/* Lab 38: Request-Id JSON log */
+async function runRequestIdLog() {
+  const rid = (document.getElementById("ridInput").value || "").trim();
+  const log = document.getElementById("ridLog");
+  const st = document.getElementById("ridStatus");
+  const t0 = performance.now();
+  let echoed = rid || (crypto.randomUUID ? crypto.randomUUID() : "rid-" + Date.now());
+  let status = 200;
+  if (liveApi) {
+    const headers = rid ? { "X-Request-Id": rid } : {};
+    const res = await fetch(`${liveApi}/guide/38/items`, { headers });
+    echoed = res.headers.get("x-request-id") || echoed;
+    status = res.status;
+  }
+  const dur = (performance.now() - t0).toFixed(2);
+  st.textContent = `X-Request-Id: ${echoed.slice(0, 14)}...`;
+  log.textContent = JSON.stringify({
+    timestamp: new Date().toISOString(),
+    level: "INFO",
+    request_id: echoed,
+    method: "GET",
+    path: "/items",
+    status,
+    duration_ms: Number(dur)
+  }, null, 2);
+}
+
+/* Lab 36: Background Task */
+async function runBgRegister() {
+  const name = document.getElementById("bgName").value.trim();
+  const email = document.getElementById("bgEmail").value.trim().toLowerCase();
+  const log = document.getElementById("bgLog");
+  const st = document.getElementById("bgStatus");
+  log.innerHTML = "";
+  if (liveApi) {
+    const res = await fetch(`${liveApi}/guide/36/register`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, email })
+    });
+    const data = await res.json();
+    st.textContent = "HTTP " + res.status;
+    logLine(log, res.ok ? "log-ok" : "log-warn", JSON.stringify(data));
+    if (res.status === 202 && data.task_id) {
+      setTimeout(async () => {
+        const poll = await (await fetch(`${liveApi}/guide/36/tasks/${data.task_id}`)).json();
+        st.textContent = "Task: " + poll.status;
+        logLine(log, "log-ok", `GET /tasks/${data.task_id} → ${JSON.stringify(poll)}`);
+      }, 650);
+    }
+    return;
+  }
+  if (sbEmails.has(email)) {
+    st.textContent = "409 Conflict";
+    logLine(log, "log-warn", `POST /register → 409 { "detail": "email already registered" }`);
+    return;
+  }
+  sbEmails.add(email);
+  const tid = "tsk-" + Math.random().toString(36).slice(2, 8);
+  sbTasks.set(tid, { task_id: tid, status: "queued", email });
+  st.textContent = "202 queued";
+  logLine(log, "log-ok", `POST /register → 202 { "task_id": "${tid}", "status": "queued" }`);
+  setTimeout(() => {
+    sbTasks.set(tid, { task_id: tid, status: "completed", email, welcome_sent: true });
+    st.textContent = "completed";
+    logLine(log, "log-ok", `GET /tasks/${tid} → 200 { "task_id": "${tid}", "status": "completed", "welcome_sent": true }`);
+  }, 600);
+}
+
+/* Banking Analytics */
+function fmtMoney(n) {
+  if (n >= 1e9) return "$" + (n / 1e9).toFixed(2) + "B";
+  if (n >= 1e6) return "$" + (n / 1e6).toFixed(1) + "M";
+  return "$" + Math.round(n).toLocaleString();
+}
+
+function renderBanking() {
+  if (!bankingData) return;
+  let clients = bankingData.total_clients;
+  let deposits = bankingData.total_deposits;
+  let loans = bankingData.total_loans;
+  let income = bankingData.avg_income;
+  if (activeTier !== "ALL" && bankingData.by_loyalty[activeTier]) {
+    const t = bankingData.by_loyalty[activeTier];
+    clients = t.count;
+    deposits = t.deposits;
+    loans = t.loans;
+    income = t.avg_income;
+  }
+  document.getElementById("kpiClients").textContent = clients.toLocaleString();
+  document.getElementById("kpiDeposits").textContent = fmtMoney(deposits);
+  document.getElementById("kpiLoans").textContent = fmtMoney(loans);
+  document.getElementById("kpiIncome").textContent = "$" + Math.round(income).toLocaleString();
+
+  const tiers = Object.entries(bankingData.by_loyalty);
+  const maxDep = Math.max(...tiers.map(([, v]) => v.deposits));
+  document.getElementById("loyaltyChart").innerHTML = tiers.map(([k, v]) => `
+    <div class="bar-row">
+      <label><span>${esc(k)} (${v.count} clients)</span><span>Dep ${fmtMoney(v.deposits)} · Loans ${fmtMoney(v.loans)}</span></label>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.round((v.deposits / maxDep) * 100)}%"></div></div>
+    </div>
+  `).join("");
+
+  const risks = Object.entries(bankingData.by_risk);
+  const maxRisk = Math.max(...risks.map(([, v]) => v.count));
+  document.getElementById("riskChart").innerHTML = risks.map(([k, v]) => `
+    <div class="bar-row">
+      <label><span>Risk Weight ${esc(k)}</span><span>${v.count} clients · ${fmtMoney(v.loans)} loans</span></label>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.round((v.count / maxRisk) * 100)}%"></div></div>
+    </div>
+  `).join("");
+
+  const fees = bankingData.by_fee || {};
+  document.getElementById("feeSummary").innerHTML = `Fee structure across all 3,000 clients: <strong>High:</strong> ${fees.High || 0} · <strong>Mid:</strong> ${fees.Mid || 0} · <strong>Low:</strong> ${fees.Low || 0}`;
+}
+
+async function initBanking() {
+  try {
+    const res = await fetch("./banking-stats.json");
+    if (res.ok) {
+      bankingData = await res.json();
+      renderBanking();
+    }
+  } catch (_) {}
+}
+
+// Event bindings
+document.getElementById("guideSearch").addEventListener("input", renderGuideCatalog);
+document.querySelectorAll(".lab-tab").forEach((t) => {
+  t.addEventListener("click", () => {
+    const id = t.getAttribute("data-lab");
+    document.querySelectorAll(".lab-tab").forEach((x) => x.classList.toggle("active", x === t));
+    ["rl", "etag", "hmac", "csv", "reqid", "bg"].forEach((k) => {
+      document.getElementById("lab-" + k).hidden = k !== id;
+    });
+  });
+});
+
+document.getElementById("connectPyBtn").addEventListener("click", () => connectPyUrl(document.getElementById("pyApiInput").value));
+document.getElementById("rlSingleBtn").addEventListener("click", hitRateLimited);
+document.getElementById("rlBurstBtn").addEventListener("click", async () => {
+  for (let i = 0; i < 6; i++) await hitRateLimited();
+});
+document.getElementById("etagGetBtn").addEventListener("click", fetchWithEtag);
+document.getElementById("etagMutBtn").addEventListener("click", mutateEtagItems);
+document.querySelectorAll("[data-wh]").forEach((b) => b.addEventListener("click", () => runWebhookTest(b.getAttribute("data-wh"))));
+document.getElementById("csvFetchBtn").addEventListener("click", () => runCsvStream(false));
+document.getElementById("csvDlBtn").addEventListener("click", () => runCsvStream(true));
+document.getElementById("ridRunBtn").addEventListener("click", runRequestIdLog);
+document.getElementById("bgRunBtn").addEventListener("click", runBgRegister);
+
+document.getElementById("loyaltyPills").addEventListener("click", (e) => {
+  if (e.target.tagName !== "BUTTON") return;
+  document.querySelectorAll("#loyaltyPills .pill").forEach((b) => b.classList.remove("active"));
+  e.target.classList.add("active");
+  activeTier = e.target.getAttribute("data-tier");
+  renderBanking();
+});
+
+document.getElementById("layerRow").addEventListener("click", (e) => {
+  const btn = e.target.closest(".layer-btn");
+  if (!btn) return;
+  document.querySelectorAll(".layer-btn").forEach((b) => b.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById("layerDetail").textContent = LAYER_INFO[btn.getAttribute("data-layer")];
+});
+
+const qApi = new URLSearchParams(window.location.search).get("api") || SHOWCASE_CONFIG.apiBaseUrl;
+if (qApi) {
+  document.getElementById("pyApiInput").value = qApi;
+  connectPyUrl(qApi);
+}
+
+renderGuideCatalog();
+initBanking();
+</script>
+</body>
+</html>

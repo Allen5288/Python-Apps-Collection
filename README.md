@@ -1,5 +1,7 @@
 # Python Apps Collection
 
+> **Live Interactive Showcase:** [allen5288.github.io/Python-Apps-Collection](https://allen5288.github.io/Python-Apps-Collection/) · **Main Portfolio:** [allen5288.github.io](https://allen5288.github.io/) · **Cloud Run Gateway:** [`showcase-backend/`](./showcase-backend/)
+
 A comprehensive collection of Python applications, tools, and projects demonstrating various technologies, frameworks, and domains.
 
 ## 📁 Project Structure
@@ -14,6 +16,22 @@ A comprehensive analytics project focusing on the banking domain, integrating:
 - **MySQL** for database management
 - **Power BI** for data visualization and reporting
 - Banking domain-specific analytics and insights
+
+### 02 - Medical AI Assistant
+
+Retrieval-augmented medical Q&A client/server pipeline (live demo on [AI-Apps-Collection Showcase](https://allen5288.github.io/AI-Apps-Collection/#project/medical-rag)).
+
+### 03 - FastAPI Basic Structure Project
+
+Layered FastAPI template separating API v1 routers, Pydantic schemas, business services, SQLAlchemy models, Alembic migrations, and Docker Compose.
+
+### 04 - FastApi-Guide (`awesome-project`, modules `00`–`39`)
+
+40 runnable FastAPI sub-applications covering query/path validation, OAuth2 JWT, SQLModel, SSE, WebSockets, token-bucket rate limiting (`27`), HMAC webhooks (`35`), async `202` tasks (`36`), streaming CSV (`37`), `X-Request-Id` JSON logs (`38`), and ETag `304` caching (`39`).
+
+### Showcase Cloud Run Gateway ([`showcase-backend/`](./showcase-backend/))
+
+Mounts all FastAPI Guide modules under `/guide/<NN>` with CORS and `/api/banking-summary` for scale-to-zero deployment in `us-central1`.
 
 ## 🚀 Getting Started
 
