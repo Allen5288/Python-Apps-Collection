@@ -214,7 +214,7 @@
         <div class="terminal-head"><i></i><i></i><i></i><span>python-apps-collection — modules</span></div>
         <pre><b>Python-Apps-Collection/</b>
 ├─ docs/banking-stats.json           ← real 3,000-row dataset metrics
-├─ showcase-backend/app.py           ← mounts /guide/00..39 on Cloud Run
+├─ showcase-backend/app.py           ← mounts allowlisted safe /guide/* labs on Cloud Run
 ├─ 01 - Py-MySQL-PowerBI-Banking/    ← $2.01B deposits · $1.77B loans EDA
 ├─ 02 - Medical AI Assistant/        ← RAG pipeline (live in AI showcase)
 ├─ 03 - FastAPI Basic Structure/     ← API → Service → Model + Alembic
@@ -537,11 +537,31 @@ function renderGuideCatalog() {
   `).join("");
 }
 
+function sanitizeApiUrl(raw) {
+  if (!raw) return "";
+  try {
+    const parsed = new URL(raw.trim());
+    const isLocal = parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1";
+    if (parsed.protocol === "https:" || (parsed.protocol === "http:" && isLocal)) {
+      return (parsed.origin + parsed.pathname).replace(/\/+$/, "");
+    }
+  } catch (_) {}
+  return "";
+}
+
 async function connectPyUrl(raw) {
-  const url = (raw || "").trim().replace(/\/+$/, "");
+  const rawStr = (raw || "").trim();
+  const url = sanitizeApiUrl(rawStr);
   const badge = document.getElementById("pyModeBadge");
   const hint = document.getElementById("pyModeHint");
-  if (!url) return;
+  if (!rawStr) return;
+  if (!url) {
+    liveApi = "";
+    badge.textContent = "Browser Sandbox (Unsafe URL Blocked)";
+    badge.classList.remove("live");
+    hint.textContent = "Only https:// or http://localhost endpoints are allowed — running browser sandbox.";
+    return;
+  }
   try {
     const res = await fetch(`${url}/health`);
     if (!res.ok) throw new Error("HTTP " + res.status);
@@ -598,9 +618,11 @@ async function fetchWithEtag() {
     st.textContent = `HTTP ${res.status} · ETag ${etag}`;
     if (res.status === 304) {
       logLine(log, "log-ok", `GET /guide/39/items (If-None-Match: ${etag}) → 304 Not Modified (0 bytes body!)`);
-    } else {
+    } else if (res.ok) {
       const data = await res.json();
       logLine(log, "log-dim", `GET /guide/39/items → 200 ETag=${etag} (${data.items.length} items)`);
+    } else {
+      logLine(log, "log-warn", `GET /guide/39/items → HTTP ${res.status}`);
     }
     return;
   }
@@ -618,11 +640,16 @@ async function fetchWithEtag() {
 async function mutateEtagItems() {
   const log = document.getElementById("etagLog");
   if (liveApi) {
-    await fetch(`${liveApi}/guide/39/items`, {
+    const res = await fetch(`${liveApi}/guide/39/items`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: "Coffee Grinder", price: 79 })
+      body: JSON.stringify({ name: "Coffee Grinder", price_cents: 7900 })
     });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      logLine(log, "log-warn", `POST /guide/39/items → HTTP ${res.status} ${JSON.stringify(err)}`);
+      return;
+    }
   } else {
     sbItems.push({ id: sbItems.length + 1, name: "Coffee Grinder", price: 79 });
     sbVersion += 1;
@@ -872,7 +899,7 @@ document.getElementById("layerRow").addEventListener("click", (e) => {
   document.getElementById("layerDetail").textContent = LAYER_INFO[btn.getAttribute("data-layer")];
 });
 
-const qApi = new URLSearchParams(window.location.search).get("api") || SHOWCASE_CONFIG.apiBaseUrl;
+const qApi = sanitizeApiUrl(new URLSearchParams(window.location.search).get("api") || SHOWCASE_CONFIG.apiBaseUrl);
 if (qApi) {
   document.getElementById("pyApiInput").value = qApi;
   connectPyUrl(qApi);
