@@ -1,0 +1,123 @@
+{
+  "source": "01 - Py-MySQL-PowerBI-BankingDomain-AnalyticsProject/datasets/banking-clients.csv",
+  "total_clients": 3000,
+  "avg_income": 171305.03,
+  "total_deposits": 2014680581.77,
+  "total_loans": 1774158466.46,
+  "total_business_lending": 2600279425.22,
+  "total_credit_card_balance": 9528620.83,
+  "by_loyalty": {
+    "Gold": {
+      "count": 585,
+      "deposits": 388664979.02,
+      "loans": 336010176.27,
+      "business_lending": 507258761.89,
+      "avg_income": 167876.15,
+      "credit_card": 1919647.64
+    },
+    "Jade": {
+      "count": 1331,
+      "deposits": 927143774.8,
+      "loans": 806154486.53,
+      "business_lending": 1168453677.27,
+      "avg_income": 172418.94,
+      "credit_card": 4277621.63
+    },
+    "Platinum": {
+      "count": 317,
+      "deposits": 193908717.46,
+      "loans": 179043525.7,
+      "business_lending": 262274462.4,
+      "avg_income": 163760.18,
+      "credit_card": 935299.72
+    },
+    "Silver": {
+      "count": 767,
+      "deposits": 504963110.49,
+      "loans": 452950277.96,
+      "business_lending": 662292523.66,
+      "avg_income": 175105.56,
+      "credit_card": 2396051.84
+    }
+  },
+  "by_risk": {
+    "1": {
+      "count": 836,
+      "loans": 279384636.19,
+      "deposits": 316214102.01
+    },
+    "2": {
+      "count": 1222,
+      "loans": 703608971.1,
+      "deposits": 799520871.07
+    },
+    "3": {
+      "count": 460,
+      "loans": 361852057.13,
+      "deposits": 404615119.27
+    },
+    "4": {
+      "count": 322,
+      "loans": 273278143.54,
+      "deposits": 312421394.22
+    },
+    "5": {
+      "count": 160,
+      "loans": 156034658.5,
+      "deposits": 181909095.2
+    }
+  },
+  "by_fee": {
+    "High": 1476,
+    "Mid": 962,
+    "Low": 562
+  },
+  "top_nationalities": [
+    {
+      "name": "European",
+      "count": 1309
+    },
+    {
+      "name": "Asian",
+      "count": 754
+    },
+    {
+      "name": "American",
+      "count": 507
+    },
+    {
+      "name": "Australian",
+      "count": 254
+    },
+    {
+      "name": "African",
+      "count": 176
+    }
+  ],
+  "top_occupations": [
+    {
+      "name": "Associate Professor",
+      "count": 28
+    },
+    {
+      "name": "Structural Analysis Engineer",
+      "count": 28
+    },
+    {
+      "name": "Recruiter",
+      "count": 25
+    },
+    {
+      "name": "Account Coordinator",
+      "count": 24
+    },
+    {
+      "name": "Human Resources Manager",
+      "count": 24
+    },
+    {
+      "name": "Assistant Professor",
+      "count": 23
+    }
+  ]
+}
