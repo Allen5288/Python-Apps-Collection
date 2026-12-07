@@ -1,4 +1,4 @@
-name: Python Showcase CI & Optional Cloud Run Deploy
+name: Python Showcase CI & Cloud Run Auto-Deploy
 
 on:
   pull_request:
@@ -9,7 +9,7 @@ on:
 
 concurrency:
   group: python-showcase-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 permissions:
   contents: read
@@ -19,8 +19,35 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    outputs:
+      should_deploy: ${{ steps.changes.outputs.should_deploy }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Detect backend changes
+        id: changes
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "should_deploy=true" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event_name }}" != "push" ]; then
+            echo "should_deploy=false" >> "$GITHUB_OUTPUT"
+          else
+            BEFORE="${{ github.event.before }}"
+            SHA="${{ github.sha }}"
+            if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
+              echo "should_deploy=true" >> "$GITHUB_OUTPUT"
+            else
+              CHANGED="$(git diff --name-only "$BEFORE" "$SHA")"
+              if grep -qE '^(showcase-backend/|04-FastApi-Guide/awesome-project/|docs/banking-stats\.json|\.github/workflows/deploy-showcase-gcp\.yml)' <<< "$CHANGED"; then
+                echo "should_deploy=true" >> "$GITHUB_OUTPUT"
+              else
+                echo "should_deploy=false" >> "$GITHUB_OUTPUT"
+              fi
+            fi
+          fi
+      - name: Validate deploy script syntax
+        run: bash -n showcase-backend/deploy-gcp.sh
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
@@ -48,7 +75,7 @@ jobs:
 
   deploy:
     needs: test
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.GCP_PROJECT_ID != '' && vars.GCP_WIF_PROVIDER != ''
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.test.outputs.should_deploy == 'true' && vars.GCP_PROJECT_ID != '' && vars.GCP_WIF_PROVIDER != '' && vars.GCP_DEPLOY_SA != ''
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -62,4 +89,31 @@ jobs:
         env:
           GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
           GCP_REGION: ${{ vars.GCP_REGION || 'us-central1' }}
+          SKIP_BOOTSTRAP: "1"
+          BUILD_MODE: "docker"
+          GIT_SHA: ${{ github.sha }}
+          CLOUDSDK_CORE_DISABLE_PROMPTS: "1"
         run: bash ./showcase-backend/deploy-gcp.sh
+      - name: Post-deploy smoke verification
+        env:
+          GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+          GCP_REGION: ${{ vars.GCP_REGION || 'us-central1' }}
+        run: |
+          URL="$(gcloud run services describe python-apps-showcase --region "$GCP_REGION" --project "$GCP_PROJECT_ID" --format='value(status.url)')"
+          echo "Verifying $URL"
+          HEALTH="$(curl -sf "$URL/health")"
+          echo "$HEALTH"
+          python3 -c '
+          import json, sys
+          d = json.loads(sys.argv[1])
+          assert d.get("mounted_examples", 0) >= 9, d
+          assert d.get("skipped_examples") == 0, d
+          ' "$HEALTH"
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$URL/guide/36/items")" = "200"
+          evil_hdrs="$(curl -sS -D - -o /dev/null -X OPTIONS -H "Origin: https://evil.example" -H "Access-Control-Request-Method: GET" "$URL/health")"
+          if grep -qi "^access-control-allow-origin:" <<< "$evil_hdrs"; then
+            echo "Leaked ACAO on untrusted origin" >&2
+            exit 1
+          fi
+          good_hdrs="$(curl -sS -D - -o /dev/null -X OPTIONS -H "Origin: https://allen5288.github.io" -H "Access-Control-Request-Method: GET" "$URL/health")"
+          grep -qi "^access-control-allow-origin: https://allen5288.github.io" <<< "$good_hdrs"
