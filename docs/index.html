@@ -505,7 +505,8 @@ const GUIDE_MODULES = [
   ["37", "37_stream_csv_export.py", "StreamingResponse row-by-row CSV export with Content-Disposition"],
   ["38", "38_request_id_logging.py", "X-Request-Id middleware + contextvar single-line JSON logs"],
   ["39", "39_response_caching.py", "Strong ETags, If-None-Match → 304 Not Modified, write invalidation"],
-  ["40", "40_idempotency_keys.py", "Idempotency-Key header, SHA-256 payload fingerprint, 409 mismatch, safe POST replay"]
+  ["40", "40_idempotency_keys.py", "Idempotency-Key header, SHA-256 payload fingerprint, 409 mismatch, safe POST replay"],
+  ["41", "41_health_readiness_probes.py", "Health / readiness probes: /healthz liveness vs /readyz readiness, per-check timeouts, 200 vs 503"]
 ];
 
 const LAYER_INFO = {
