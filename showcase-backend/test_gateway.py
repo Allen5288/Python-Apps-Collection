@@ -3,6 +3,7 @@
 import hashlib
 import hmac
 import json
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -26,19 +27,22 @@ def test_health_catalog_and_banking_summary():
         assert r.headers.get("access-control-allow-origin") == "https://allen5288.github.io"
         assert r.headers.get("x-content-type-options") == "nosniff"
         assert r.headers.get("x-frame-options") == "DENY"
-        assert r.json()["mounted_examples"] == 8
+        health_json = r.json()
+        assert health_json["mounted_examples"] == 9
+        assert health_json["skipped_examples"] == 0
 
         cat = client.get("/api/catalog").json()
         mounted_nums = {m["number"] for m in cat["mounted"]}
-        assert mounted_nums == {"27", "31", "33", "35", "36", "37", "38", "39"}
+        assert mounted_nums == {"27", "31", "33", "35", "36", "37", "38", "39", "40"}
         assert len(cat["local_only"]) > 0
+        assert cat["skipped"] == []
 
         bank = client.get("/api/banking-summary").json()
         assert bank["total_clients"] == 3000
         assert bank["total_deposits"] > 1_000_000_000
 
 
-def test_rate_limit_etag_webhook_and_csv_stream():
+def test_rate_limit_etag_webhook_csv_and_idempotency():
     gateway._reset_guardrails()
     with TestClient(gateway.app) as client:
         # 27 rate limiter: 5 requests ok, 6th returns 429
@@ -72,6 +76,56 @@ def test_rate_limit_etag_webhook_and_csv_stream():
         rid_resp = client.get("/guide/38/items", headers={"X-Request-Id": "showcase-trace-123"})
         assert rid_resp.status_code == 200
         assert rid_resp.headers.get("x-request-id") == "showcase-trace-123"
+
+        # 40 idempotency keys: safe retry replay & 409 mismatch
+        idem_key = f"showcase-key-{int(time.time() * 1000)}"
+        payload = {"item": "Stoneware Mug", "quantity": 1, "price_cents": 2400}
+        first_order = client.post(
+            "/guide/40/orders",
+            json=payload,
+            headers={"Idempotency-Key": idem_key, "Origin": "https://allen5288.github.io"},
+        )
+        assert first_order.status_code == 201
+        replay_order = client.post(
+            "/guide/40/orders",
+            json=payload,
+            headers={"Idempotency-Key": idem_key, "Origin": "https://allen5288.github.io"},
+        )
+        assert replay_order.status_code == 201
+        assert replay_order.headers.get("idempotency-replayed") == "true"
+        assert replay_order.json()["id"] == first_order.json()["id"]
+
+        conflict = client.post(
+            "/guide/40/orders",
+            json={"item": "Different Item", "quantity": 2, "price_cents": 9900},
+            headers={"Idempotency-Key": idem_key},
+        )
+        assert conflict.status_code == 409
+
+
+def test_production_import_without_pytest_mounts_all_modules():
+    script = (
+        "import importlib.abc, sys\n"
+        "class _BlockPytest(importlib.abc.MetaPathFinder):\n"
+        "    def find_spec(self, fullname, path, target=None):\n"
+        "        if fullname == 'pytest' or fullname.startswith('pytest.'):\n"
+        "            raise ImportError('simulated production image without pytest')\n"
+        "sys.meta_path.insert(0, _BlockPytest())\n"
+        "sys.modules.pop('pytest', None)\n"
+        "sys.path.insert(0, '.')\n"
+        "from importlib import import_module\n"
+        "gw = import_module('showcase-backend.app')\n"
+        "assert len(gw.EXAMPLES) == 9, f'Expected 9 examples, got {len(gw.EXAMPLES)}: {gw.SKIPPED}'\n"
+        "assert len(gw.SKIPPED) == 0, f'Skipped in prod simulation: {gw.SKIPPED}'\n"
+    )
+    res = subprocess.run(
+        [sys.executable, "-c", script],
+        cwd=str(ROOT),
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert res.returncode == 0, res.stderr + res.stdout
 
 
 def test_dangerous_modules_blocked_and_resource_guardrails(monkeypatch):
