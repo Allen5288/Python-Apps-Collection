@@ -109,7 +109,8 @@ jobs:
           assert d.get("mounted_examples", 0) >= 9, d
           assert d.get("skipped_examples") == 0, d
           ' "$HEALTH"
-          test "$(curl -s -o /dev/null -w '%{http_code}' "$URL/guide/36/items")" = "200"
+          # Module 36 has /tasks, not /items.
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$URL/guide/36/tasks")" = "200"
           evil_hdrs="$(curl -sS -D - -o /dev/null -X OPTIONS -H "Origin: https://evil.example" -H "Access-Control-Request-Method: GET" "$URL/health")"
           if grep -qi "^access-control-allow-origin:" <<< "$evil_hdrs"; then
             echo "Leaked ACAO on untrusted origin" >&2
