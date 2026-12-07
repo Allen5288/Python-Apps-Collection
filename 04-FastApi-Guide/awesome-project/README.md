@@ -63,7 +63,8 @@ The index page at `/` links to every example's docs.
 | 38 | `38_request_id_logging.py` | Request id + structured JSON logging middleware: `X-Request-Id` echoed back, `uuid4` when absent, one JSON line per request (method, path, status, duration_ms), per-request logger via `contextvar` |
 | 39 | `39_response_caching.py` | ETag + conditional requests: strong ETags from a content hash, If-None-Match -> 304, Cache-Control max-age, version counter invalidates on write |
 | 40 | `40_idempotency_keys.py` | Idempotency keys: safe POST retries, `Idempotency-Key` + payload fingerprint, replay vs 409 Conflict, 24h TTL |
+| 41 | `41_health_readiness_probes.py` | Health and readiness probes: `/healthz` liveness (cheap, no I/O) vs `/readyz` readiness (per-dependency checks, concurrent, each with its own timeout), 200 vs 503, `/health` and `/ready` aliases |
 
-> 2026-12-07 — #40 idempotency keys added. Next: health / readiness probes (`/health`, `/ready`) or request body size limits.
+> 2026-12-08 — #41 health / readiness probes added. Next: request body size limits.
 
 Generated at runtime and ignored by git: `database.db` (17), `log.txt` (21), `.uploads/` (09).
