@@ -65,7 +65,8 @@ The index page at `/` links to every example's docs.
 | 40 | `40_idempotency_keys.py` | Idempotency keys: safe POST retries, `Idempotency-Key` + payload fingerprint, replay vs 409 Conflict, 24h TTL |
 | 41 | `41_health_readiness_probes.py` | Health and readiness probes: `/healthz` liveness (cheap, no I/O) vs `/readyz` readiness (per-dependency checks, concurrent, each with its own timeout), 200 vs 503, `/health` and `/ready` aliases |
 | 42 | `42_request_body_size_limits.py` | Request body size limits: pure-ASGI middleware caps bodies at 1 MiB (config via `MAX_BODY_BYTES`), `Content-Length` fast path + counted streaming path, JSON 413, per-route caps (64 KiB hash-while-reading stream, 1 KiB small note) |
+| 43 | `43_streaming_responses.py` | Streaming responses: NDJSON event stream with `StreamingResponse`, slow-generator cleanup on disconnect (`is_disconnected()` poll + `finally`, `CancelledError` path), file-download stream with `Content-Disposition`, max-items guard + backpressure notes |
 
-> 2026-12-09 — #42 request body size limits added. Next: gzip response compression.
+> 2026-12-10 — #43 streaming responses added. Next: gzip response compression.
 
 Generated at runtime and ignored by git: `database.db` (17), `log.txt` (21), `.uploads/` (09).
