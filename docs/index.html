@@ -507,7 +507,8 @@ const GUIDE_MODULES = [
   ["39", "39_response_caching.py", "Strong ETags, If-None-Match → 304 Not Modified, write invalidation"],
   ["40", "40_idempotency_keys.py", "Idempotency-Key header, SHA-256 payload fingerprint, 409 mismatch, safe POST replay"],
   ["41", "41_health_readiness_probes.py", "Health / readiness probes: /healthz liveness vs /readyz readiness, per-check timeouts, 200 vs 503"],
-  ["42", "42_request_body_size_limits.py", "Request body size limits: ASGI middleware 1 MiB cap, Content-Length fast path + counted streaming path, JSON 413, per-route caps"]
+  ["42", "42_request_body_size_limits.py", "Request body size limits: ASGI middleware 1 MiB cap, Content-Length fast path + counted streaming path, JSON 413, per-route caps"],
+  ["43", "43_streaming_responses.py", "Streaming responses: NDJSON event stream, slow-generator cleanup on disconnect, Content-Disposition download, max-items guard + backpressure"]
 ];
 
 const LAYER_INFO = {
