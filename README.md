@@ -25,9 +25,9 @@ Retrieval-augmented medical Q&A client/server pipeline (live demo on [AI-Apps-Co
 
 Layered FastAPI template separating API v1 routers, Pydantic schemas, business services, SQLAlchemy models, Alembic migrations, and Docker Compose.
 
-### 04 - FastApi-Guide (`awesome-project`, modules `00`–`43`)
+### 04 - FastApi-Guide (`awesome-project`, modules `00`–`44`)
 
-44 runnable FastAPI sub-applications covering query/path validation, OAuth2 JWT, SQLModel, SSE, WebSockets, token-bucket rate limiting (`27`), HMAC webhooks (`35`), async `202` tasks (`36`), streaming CSV (`37`), `X-Request-Id` JSON logs (`38`), ETag `304` caching (`39`), idempotency keys for safe POST retries (`40`), health / readiness probes (`41`), request body size limits with JSON 413 (`42`), and streaming responses with NDJSON, generator cleanup on disconnect, and backpressure notes (`43`).
+45 runnable FastAPI sub-applications covering query/path validation, OAuth2 JWT, SQLModel, SSE, WebSockets, token-bucket rate limiting (`27`), HMAC webhooks (`35`), async `202` tasks (`36`), streaming CSV (`37`), `X-Request-Id` JSON logs (`38`), ETag `304` caching (`39`), idempotency keys for safe POST retries (`40`), health / readiness probes (`41`), request body size limits with JSON 413 (`42`), streaming responses with NDJSON, generator cleanup on disconnect, and backpressure notes (`43`), and gzip response compression with minimum-size and already-compressed skip rules (`44`).
 
 ### Showcase Cloud Run Gateway ([`showcase-backend/`](./showcase-backend/))
 
