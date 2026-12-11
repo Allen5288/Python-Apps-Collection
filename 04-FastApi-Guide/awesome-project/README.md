@@ -67,7 +67,8 @@ The index page at `/` links to every example's docs.
 | 42 | `42_request_body_size_limits.py` | Request body size limits: pure-ASGI middleware caps bodies at 1 MiB (config via `MAX_BODY_BYTES`), `Content-Length` fast path + counted streaming path, JSON 413, per-route caps (64 KiB hash-while-reading stream, 1 KiB small note) |
 | 43 | `43_streaming_responses.py` | Streaming responses: NDJSON event stream with `StreamingResponse`, slow-generator cleanup on disconnect (`is_disconnected()` poll + `finally`, `CancelledError` path), file-download stream with `Content-Disposition`, max-items guard + backpressure notes |
 | 44 | `44_gzip_compression.py` | Gzip compression: `GZipMiddleware`, `minimum_size` (500 here, 1000 default), when it helps (big text/JSON) vs hurts (small responses, already-compressed bodies, high-entropy binary), pre-compressed responses are skipped (no double gzip), streams are compressed chunk by chunk with no size check, `Vary: Accept-Encoding`, client check with `curl --compressed` |
+| 45 | `45_security_response_headers.py` | Security response headers: HSTS, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, CSP, `Referrer-Policy`, `Permissions-Policy` in one middleware (endpoint-set headers win via `setdefault`), per-route exemptions — `/health` minimal, `/embed` framable by one partner origin only, `/docs` exempt from CSP/frame options — and the mounted-app `root_path` trap that breaks exemptions under the hub |
 
-> 2026-12-11 — #44 gzip compression added. Next: security response headers.
+> 2026-12-12 — #45 security response headers added. Next: RFC 7807 problem-details error responses.
 
 Generated at runtime and ignored by git: `database.db` (17), `log.txt` (21), `.uploads/` (09).
