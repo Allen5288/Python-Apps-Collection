@@ -509,7 +509,8 @@ const GUIDE_MODULES = [
   ["41", "41_health_readiness_probes.py", "Health / readiness probes: /healthz liveness vs /readyz readiness, per-check timeouts, 200 vs 503"],
   ["42", "42_request_body_size_limits.py", "Request body size limits: ASGI middleware 1 MiB cap, Content-Length fast path + counted streaming path, JSON 413, per-route caps"],
   ["43", "43_streaming_responses.py", "Streaming responses: NDJSON event stream, slow-generator cleanup on disconnect, Content-Disposition download, max-items guard + backpressure"],
-  ["44", "44_gzip_compression.py", "Gzip compression: GZipMiddleware minimum_size, big text/JSON vs small and already-compressed bodies, streams compressed chunk by chunk, Vary: Accept-Encoding"]
+  ["44", "44_gzip_compression.py", "Gzip compression: GZipMiddleware minimum_size, big text/JSON vs small and already-compressed bodies, streams compressed chunk by chunk, Vary: Accept-Encoding"],
+  ["45", "45_security_response_headers.py", "Security response headers: HSTS, nosniff, X-Frame-Options DENY, CSP, Referrer-Policy, Permissions-Policy; per-route exemptions for /health, /embed and /docs"]
 ];
 
 const LAYER_INFO = {
