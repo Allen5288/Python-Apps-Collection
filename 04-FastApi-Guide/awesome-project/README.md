@@ -68,7 +68,8 @@ The index page at `/` links to every example's docs.
 | 43 | `43_streaming_responses.py` | Streaming responses: NDJSON event stream with `StreamingResponse`, slow-generator cleanup on disconnect (`is_disconnected()` poll + `finally`, `CancelledError` path), file-download stream with `Content-Disposition`, max-items guard + backpressure notes |
 | 44 | `44_gzip_compression.py` | Gzip compression: `GZipMiddleware`, `minimum_size` (500 here, 1000 default), when it helps (big text/JSON) vs hurts (small responses, already-compressed bodies, high-entropy binary), pre-compressed responses are skipped (no double gzip), streams are compressed chunk by chunk with no size check, `Vary: Accept-Encoding`, client check with `curl --compressed` |
 | 45 | `45_security_response_headers.py` | Security response headers: HSTS, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, CSP, `Referrer-Policy`, `Permissions-Policy` in one middleware (endpoint-set headers win via `setdefault`), per-route exemptions — `/health` minimal, `/embed` framable by one partner origin only, `/docs` exempt from CSP/frame options — and the mounted-app `root_path` trap that breaks exemptions under the hub |
+| 46 | `46_problem_details.py` | RFC 7807 problem-details errors: one `application/problem+json` shape (`type` / `title` / `status` / `detail` / `instance`) for domain, validation, framework and unexpected errors, extension members (`errors`, `available`/`requested`, `trace_id`), validation mapping that never echoes submitted input, 405 keeps `Allow`, and a 500 handler that logs everything and leaks nothing |
 
-> 2026-12-12 — #45 security response headers added. Next: RFC 7807 problem-details error responses.
+> 2026-12-13 — #46 RFC 7807 problem-details error responses added. Next: request timeouts and cancellation (deadline middleware, client disconnect, 504).
 
 Generated at runtime and ignored by git: `database.db` (17), `log.txt` (21), `.uploads/` (09).
