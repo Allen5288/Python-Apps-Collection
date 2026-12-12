@@ -25,9 +25,9 @@ Retrieval-augmented medical Q&A client/server pipeline (live demo on [AI-Apps-Co
 
 Layered FastAPI template separating API v1 routers, Pydantic schemas, business services, SQLAlchemy models, Alembic migrations, and Docker Compose.
 
-### 04 - FastApi-Guide (`awesome-project`, modules `00`–`45`)
+### 04 - FastApi-Guide (`awesome-project`, modules `00`–`46`)
 
-46 runnable FastAPI sub-applications covering query/path validation, OAuth2 JWT, SQLModel, SSE, WebSockets, token-bucket rate limiting (`27`), HMAC webhooks (`35`), async `202` tasks (`36`), streaming CSV (`37`), `X-Request-Id` JSON logs (`38`), ETag `304` caching (`39`), idempotency keys for safe POST retries (`40`), health / readiness probes (`41`), request body size limits with JSON 413 (`42`), streaming responses with NDJSON, generator cleanup on disconnect, and backpressure notes (`43`), gzip response compression with minimum-size and already-compressed skip rules (`44`), and security response headers (HSTS, CSP, frame options) with per-route exemptions (`45`).
+47 runnable FastAPI sub-applications covering query/path validation, OAuth2 JWT, SQLModel, SSE, WebSockets, token-bucket rate limiting (`27`), HMAC webhooks (`35`), async `202` tasks (`36`), streaming CSV (`37`), `X-Request-Id` JSON logs (`38`), ETag `304` caching (`39`), idempotency keys for safe POST retries (`40`), health / readiness probes (`41`), request body size limits with JSON 413 (`42`), streaming responses with NDJSON, generator cleanup on disconnect, and backpressure notes (`43`), gzip response compression with minimum-size and already-compressed skip rules (`44`), security response headers (HSTS, CSP, frame options) with per-route exemptions (`45`), and RFC 7807 problem-details error responses (`application/problem+json`, extension members, leak-free 500s) (`46`).
 
 ### Showcase Cloud Run Gateway ([`showcase-backend/`](./showcase-backend/))
 
