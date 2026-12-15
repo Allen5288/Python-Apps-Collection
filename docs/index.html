@@ -513,7 +513,8 @@ const GUIDE_MODULES = [
   ["45", "45_security_response_headers.py", "Security response headers: HSTS, nosniff, X-Frame-Options DENY, CSP, Referrer-Policy, Permissions-Policy; per-route exemptions for /health, /embed and /docs"],
   ["46", "46_problem_details.py", "RFC 7807 problem details: application/problem+json for domain, validation, framework and 500 errors; extension members, no echoed input, leak-free 500 + trace_id"],
   ["47", "47_timeouts_cancellation.py", "Request timeouts and cancellation: deadline middleware with asyncio.timeout, remaining-budget propagation, 504 codes, shielded critical sections, mid-stream truncation, client-disconnect polling"],
-  ["48", "48_retries_backoff_jitter.py", "Downstream retries: exponential backoff with full jitter, retryable vs non-retryable errors, Retry-After honoured, max-attempts + max-elapsed budgets"]
+  ["48", "48_retries_backoff_jitter.py", "Downstream retries: exponential backoff with full jitter, retryable vs non-retryable errors, Retry-After honoured, max-attempts + max-elapsed budgets"],
+  ["49", "49_circuit_breaker.py", "Circuit breaker: closed / open / half-open, consecutive-failure threshold, fail-fast 503 + Retry-After, single half-open probe, degraded fallback while open"]
 ];
 
 const LAYER_INFO = {
