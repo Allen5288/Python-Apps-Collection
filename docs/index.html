@@ -517,7 +517,8 @@ const GUIDE_MODULES = [
   ["49", "49_circuit_breaker.py", "Circuit breaker: closed / open / half-open, consecutive-failure threshold, fail-fast 503 + Retry-After, single half-open probe, degraded fallback while open"],
   ["50", "50_bulkheads.py", "Bulkheads: per-dependency concurrency limits, bounded FIFO queue with queue timeout, 503 + Retry-After load shedding, cancellation-safe slot transfer"],
   ["51", "51_hedged_requests.py", "Hedged requests: second attempt after a p95-style delay, first success wins, losers cancelled, extra-load budgeting, writes hedged only with an Idempotency-Key"],
-  ["52", "52_request_coalescing.py", "Request coalescing (single-flight): concurrent duplicates for one key share one in-flight computation and its result or exception, tenant-scoped keys, shielded waiters with per-waiter timeouts, reference-counted cancellation, waiter cap sheds with 503"]
+  ["52", "52_request_coalescing.py", "Request coalescing (single-flight): concurrent duplicates for one key share one in-flight computation and its result or exception, tenant-scoped keys, shielded waiters with per-waiter timeouts, reference-counted cancellation, waiter cap sheds with 503"],
+  ["53", "53_adaptive_concurrency_limits.py", "Adaptive concurrency limits: bulkhead-style limit grown and shrunk from observed latency, gradient vs ageing min-RTT baseline, EWMA smoothing, floor/ceiling clamps, multiplicative decrease on failure, bounded queue with 503 shedding"]
 ];
 
 const LAYER_INFO = {
