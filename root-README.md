@@ -1,0 +1,110 @@
+# Python Apps Collection
+
+> **Live Interactive Showcase:** [allen5288.github.io/Python-Apps-Collection](https://allen5288.github.io/Python-Apps-Collection/) · **Main Portfolio:** [allen5288.github.io](https://allen5288.github.io/) · **Cloud Run Gateway:** [`showcase-backend/`](./showcase-backend/)
+
+A comprehensive collection of Python applications, tools, and projects demonstrating various technologies, frameworks, and domains.
+
+## 📁 Project Structure
+
+This repository contains multiple Python applications organized in separate folders:
+
+### 01 - Py-MySQL-PowerBI-BankingDomain-AnalyticsProject
+
+A comprehensive analytics project focusing on the banking domain, integrating:
+
+- **Python** for data processing and analysis
+- **MySQL** for database management
+- **Power BI** for data visualization and reporting
+- Banking domain-specific analytics and insights
+
+### 02 - Medical AI Assistant
+
+Retrieval-augmented medical Q&A client/server pipeline (live demo on [AI-Apps-Collection Showcase](https://allen5288.github.io/AI-Apps-Collection/#project/medical-rag)).
+
+### 03 - FastAPI Basic Structure Project
+
+Layered FastAPI template separating API v1 routers, Pydantic schemas, business services, SQLAlchemy models, Alembic migrations, and Docker Compose.
+
+### 04 - FastApi-Guide (`awesome-project`, modules `00`–`58`)
+
+59 runnable FastAPI sub-applications covering query/path validation, OAuth2 JWT, SQLModel, SSE, WebSockets, token-bucket rate limiting (`27`), HMAC webhooks (`35`), async `202` tasks (`36`), streaming CSV (`37`), `X-Request-Id` JSON logs (`38`), ETag `304` caching (`39`), idempotency keys for safe POST retries (`40`), health / readiness probes (`41`), request body size limits with JSON 413 (`42`), streaming responses with NDJSON, generator cleanup on disconnect, and backpressure notes (`43`), gzip response compression with minimum-size and already-compressed skip rules (`44`), security response headers (HSTS, CSP, frame options) with per-route exemptions (`45`), RFC 7807 problem-details error responses (`application/problem+json`, extension members, leak-free 500s) (`46`), request timeouts and cancellation (deadline middleware, remaining-budget propagation, shielded critical sections, client-disconnect polling) (`47`), downstream retries with exponential backoff and full jitter (retryable vs non-retryable errors, `Retry-After`, attempt + elapsed budgets) (`48`), a circuit breaker for a downstream that is plainly down (closed / open / half-open, fail-fast 503 + `Retry-After`, single probe, degraded fallback) (`49`), bulkheads (per-dependency concurrency limits with a bounded queue, queue timeout, and 503 load shedding so one slow dependency cannot starve the rest) (`50`), hedged requests (a second attempt raced after a p95-style delay, first success wins, losers cancelled, writes hedged only with an idempotency key) (`51`), request coalescing (concurrent duplicates for one key share a single in-flight computation and its result or exception, tenant-scoped keys, shielded waiters, waiter cap with 503 shedding, nothing cached after completion) (`52`), adaptive concurrency limits (a bulkhead-style limit that grows and shrinks from observed latency — gradient against an ageing min-RTT baseline, EWMA smoothing, floor/ceiling clamps, multiplicative decrease on failure, bounded queue with 503 shedding, so the limit follows downstream capacity as it drifts) (`53`), deadline-aware admission (only start work that can finish inside the caller's remaining budget — `X-Request-Budget-Ms` capped server-side, arrival arithmetic over queue-wait waves and an EWMA service estimate, early 503 + `Retry-After` for doomed work, queued callers dropped at their latest useful start or on slot handover instead of run late, remaining budget propagated downstream) (`54`), and priority lanes with a starvation guard (interactive / standard / batch lanes sharing one bulkhead — reserved interactive slots with optional borrowing of an idle reserve, weighted queue order with ageing so low lanes are delayed not starved, per-lane queue caps and maximum-wait shedding with lane-shaped 503 + `Retry-After`, per-lane metrics) (`55`), and load shedding by tenant (per-tenant fair shares of one bulkhead — weighted shares, queue order by normalised service score so a noisy tenant is shed against its own share instead of crowding out everyone else, borrowing idle capacity past fair share with an optional hard cap, lanes inside each tenant's share, 429 for a tenant over its own share vs 503 for global saturation, capped tenant table with an overflow bucket, per-tenant metrics) (`56`), graceful degradation (a fidelity ladder — full, reduced, partial, stale inside a stated bound, then an honest 503 floor — so overload and optional-section failures serve a cheaper, labelled answer instead of an error, core data is never fabricated, degraded pages never poison the snapshot cache, and callers may refuse a degraded answer with `require=fresh`), and backpressure (a bounded job queue that tells producers to slow down instead of buffering without limit — full-queue 503 with `Retry-After` computed from the observed drain rate, an `X-Backpressure` hint on accepted responses too, bounded waiting producers, client helpers that honour the signal with jitter and bounded attempts, `job_id` deduplication, and depth / oldest-queued-age / queue-wait metrics) (`58`).
+
+### Showcase Cloud Run Gateway ([`showcase-backend/`](./showcase-backend/))
+
+Mounts all FastAPI Guide modules under `/guide/<NN>` with CORS and `/api/banking-summary` for scale-to-zero deployment in `us-central1`.
+
+## 🚀 Getting Started
+
+Each project in this collection has its own setup requirements. Navigate to the specific project folder for detailed instructions.
+
+### Prerequisites
+
+- Python 3.7 or higher
+- pip (Python package installer)
+- Additional requirements vary by project (see individual project READMEs)
+
+### Installation
+
+1. Clone this repository:
+
+   ```bash
+   git clone https://github.com/Allen5288/Python-Apps-Collection.git
+   cd Python-Apps-Collection
+   ```
+
+2. Navigate to the specific project you want to work with:
+
+   ```bash
+   cd "01 - Py-MySQL-PowerBI-BankingDomain-AnalyticsProject"
+   ```
+
+3. Follow the setup instructions in the project's README file.
+
+## 📊 Technologies Used
+
+This collection showcases various Python technologies and integrations:
+
+- **Data Analysis**: pandas, numpy, matplotlib, seaborn
+- **Database Integration**: MySQL, SQLAlchemy, pymysql
+- **Business Intelligence**: Power BI integration
+- **Web Development**: Flask, Django (in applicable projects)
+- **Data Visualization**: Plotly, matplotlib, seaborn
+- **Machine Learning**: scikit-learn, TensorFlow (in applicable projects)
+
+## 🔧 Project Categories
+
+- **Analytics & BI**: Data analysis and business intelligence projects
+- **Database Integration**: Projects demonstrating database connectivity and operations
+- **Visualization**: Data visualization and reporting tools
+- **Domain-Specific**: Industry-focused applications (Banking, Finance, etc.)
+
+## 📈 Future Projects
+
+This collection will be continuously updated with new Python applications covering:
+
+- Web applications
+- API development
+- Machine learning projects
+- Automation tools
+- Data pipeline projects
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to:
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Submit a pull request
+
+## 📝 License
+
+This project is open source and available under the [MIT License](LICENSE).
+
+## 📞 Contact
+
+For questions or suggestions, please open an issue in this repository.
+
+---
+
+⭐ **Star this repository if you find it helpful!**
