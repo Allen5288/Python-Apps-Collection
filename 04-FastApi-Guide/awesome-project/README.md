@@ -86,4 +86,14 @@ The index page at `/` links to every example's docs.
 
 > 2026-12-27 — #60 feature flags and kill switches added. Next: metrics and tracing basics — modules 47–60 harden the service and give it runtime control; now make it observable (RED metrics per route, latency histograms with stated buckets, a cardinality guard so label values cannot explode the series count, trace/span ids propagated downstream, and a `/metrics` exposition endpoint).
 
+**Try this after 59.** What if the API saves a report request and the
+process dies before the client gets a 202? [Recover the report](recover_after_shutdown.py)
+using the original owner and request ID. Another user has an older request
+with the same ID. The test checks that it stays pending.
+
+Review the dependencies at the top of the script, then run
+`uv run --script recover_after_shutdown.py`. It installs HTTPX and the
+Primitive example worker in an isolated environment. Only a temporary
+SQLite database is used. The hub doesn't load this file.
+
 Generated at runtime and ignored by git: `database.db` (17), `log.txt` (21), `.uploads/` (09).
