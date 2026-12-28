@@ -265,9 +265,8 @@ async def policy():
 # ---------------------------------------------------------------------------
 # Tests — run: pytest 45_security_response_headers.py -v
 # ---------------------------------------------------------------------------
-import pytest  # noqa: E402
 
-from fastapi.testclient import TestClient  # noqa: E402
+from fastapi.testclient import TestClient
 
 client = TestClient(app, raise_server_exceptions=False)
 

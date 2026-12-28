@@ -1,10 +1,14 @@
-from typing import Optional, List
+from typing import List, Optional
+
 from sqlalchemy.orm import Session
 
+from ..core.exceptions import (
+    ConflictException,
+    NotFoundException,
+)
+from ..core.security import get_password_hash, verify_password
 from ..models.user import User
 from ..schemas.user import UserCreate, UserUpdate
-from ..core.security import get_password_hash, verify_password
-from ..core.exceptions import ConflictException, NotFoundException, AuthenticationException
 from .base import BaseService
 
 

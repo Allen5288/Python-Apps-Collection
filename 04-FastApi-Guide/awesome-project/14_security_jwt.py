@@ -21,7 +21,7 @@ curl:
     GET /admin/               -> 403 unless johndoe (scope check example)
 """
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from typing import Annotated
 
 import jwt
@@ -112,7 +112,7 @@ def authenticate_user(db: dict, username: str, password: str) -> UserInDB | None
 
 def create_access_token(data: dict, expires_delta: timedelta | None = None) -> str:
     to_encode = data.copy()
-    expire = datetime.now(timezone.utc) + (expires_delta or timedelta(minutes=15))
+    expire = datetime.now(UTC) + (expires_delta or timedelta(minutes=15))
     to_encode.update({"exp": expire})  # standard JWT claim; PyJWT checks it on decode
     return jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
 

@@ -1015,7 +1015,7 @@ async def reset(
 # assertions are on phase, outcome and counts, not wall clock.
 # ---------------------------------------------------------------------------
 
-from fastapi.testclient import TestClient  # noqa: E402
+from fastapi.testclient import TestClient
 
 
 def make_coordinator(**config_kwargs) -> ShutdownCoordinator:

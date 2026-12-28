@@ -1,5 +1,6 @@
+from typing import List, Optional
+
 from pydantic import BaseModel, EmailStr, validator
-from typing import Optional, List
 
 from .base import BaseSchema
 
@@ -69,7 +70,6 @@ class UserInDB(UserBase):
 
 class User(BaseSchema, UserBase):
     """Schema for returning user data"""
-    pass
 
 
 class UserList(BaseModel):

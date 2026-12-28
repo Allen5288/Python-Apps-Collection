@@ -41,7 +41,7 @@ single, so a product created through v2 is visible through v1 the
 moment it exists.
 """
 
-from fastapi import APIRouter, FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
@@ -186,7 +186,7 @@ def health():
 # ---------------------------------------------------------------------------
 # Tests (run: uv run pytest 33_api_versioning.py -v)
 # ---------------------------------------------------------------------------
-from fastapi.testclient import TestClient  # noqa: E402
+from fastapi.testclient import TestClient
 
 
 def _client():

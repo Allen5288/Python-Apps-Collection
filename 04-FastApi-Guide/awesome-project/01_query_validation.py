@@ -104,7 +104,7 @@ async def read_items_hidden(
 # 6) Custom validation with Pydantic's AfterValidator.
 #    Runs AFTER the basic type validation. Raise ValueError -> 422 with message.
 # ---------------------------------------------------------------------------
-from pydantic import AfterValidator  # noqa: E402  (import here to keep the topic together)
+from pydantic import AfterValidator
 
 
 def check_valid_id(id: str) -> str:

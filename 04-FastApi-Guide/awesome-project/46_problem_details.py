@@ -372,9 +372,8 @@ async def problems():
 # ---------------------------------------------------------------------------
 # Tests — run: pytest 46_problem_details.py -v
 # ---------------------------------------------------------------------------
-import pytest  # noqa: E402
-
-from fastapi.testclient import TestClient  # noqa: E402
+import pytest
+from fastapi.testclient import TestClient
 
 # raise_server_exceptions=False so the 500 handler's response is
 # asserted, not the exception re-raised into the test.
@@ -479,7 +478,7 @@ def test_extension_clashing_with_core_member_is_refused():
 
     with pytest.raises(ValueError, match="clash"):
         problem_response(
-            FakeRequest(), status=400, title="t", detail="d", **{"instance": "/evil"}
+            FakeRequest(), status=400, title="t", detail="d", instance="/evil"
         )
 
 

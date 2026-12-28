@@ -561,11 +561,10 @@ async def reset(
 # ---------------------------------------------------------------------------
 # Tests — run: pytest 51_hedged_requests.py -v
 # ---------------------------------------------------------------------------
-import time as time_module  # noqa: E402
+import time as time_module
 
-import pytest  # noqa: E402
-
-from fastapi.testclient import TestClient  # noqa: E402
+import pytest
+from fastapi.testclient import TestClient
 
 client = TestClient(app, raise_server_exceptions=False)
 

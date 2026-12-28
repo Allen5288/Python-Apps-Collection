@@ -1,5 +1,6 @@
 from logger import logger
 
+
 def query_chain(chain, user_input:str):
     try:
         logger.debug(f"Processing user input: {user_input}")

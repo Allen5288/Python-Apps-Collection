@@ -274,9 +274,8 @@ async def update_item(item_id: int, body: ItemUpdate):
 # ---------------------------------------------------------------------------
 # Tests — run: pytest 39_response_caching.py -v
 # ---------------------------------------------------------------------------
-import pytest  # noqa: E402
-
-from fastapi.testclient import TestClient  # noqa: E402
+import pytest
+from fastapi.testclient import TestClient
 
 client = TestClient(app, raise_server_exceptions=False)
 

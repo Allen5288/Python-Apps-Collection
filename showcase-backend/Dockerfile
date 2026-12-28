@@ -20,4 +20,6 @@ RUN useradd --create-home --shell /bin/sh appuser && \
 USER appuser
 
 EXPOSE 8080
-CMD ["sh", "-c", "uvicorn app:app --app-dir /app/showcase-backend --host 0.0.0.0 --port ${PORT:-8080} --limit-concurrency 40 --limit-max-requests 5000 --timeout-keep-alive 5"]
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+  CMD python -c "import urllib.request, os; urllib.request.urlopen('http://127.0.0.1:' + os.environ.get('PORT', '8080') + '/health', timeout=2)"
+CMD ["sh", "-c", "exec uvicorn app:app --app-dir /app/showcase-backend --host 0.0.0.0 --port ${PORT:-8080} --limit-concurrency 40 --limit-max-requests 5000 --timeout-keep-alive 5"]

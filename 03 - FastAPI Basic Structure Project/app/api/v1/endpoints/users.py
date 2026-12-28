@@ -1,16 +1,16 @@
-from typing import List
-from fastapi import APIRouter, Depends, HTTPException, status, Query
-from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
-from sqlalchemy.orm import Session
 from datetime import timedelta
 
-from ....database import get_db
-from ....schemas.user import User, UserCreate, UserUpdate, UserList, Token
-from ....services.user_service import user_service
-from ....core.security import create_access_token
-from ....core.exceptions import NotFoundException, ConflictException, AuthenticationException
-from ....dependencies import get_current_active_user
+from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
+from sqlalchemy.orm import Session
+
 from ....config import ACCESS_TOKEN_EXPIRE_MINUTES
+from ....core.exceptions import ConflictException, NotFoundException
+from ....core.security import create_access_token
+from ....database import get_db
+from ....dependencies import get_current_active_user
+from ....schemas.user import Token, User, UserCreate, UserList, UserUpdate
+from ....services.user_service import user_service
 
 router = APIRouter()
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="token")

@@ -82,7 +82,7 @@ async def create_file_and_form(
 # ---------------------------------------------------------------------------
 # 6) Save an upload to disk in chunks (don't load big files fully into memory).
 # ---------------------------------------------------------------------------
-from pathlib import Path  # noqa: E402
+from pathlib import Path
 
 UPLOAD_DIR = Path(".uploads")
 

@@ -872,8 +872,8 @@ def reset(
 # degraded path did and did not call.
 # ---------------------------------------------------------------------------
 
-import pytest  # noqa: E402
-from fastapi.testclient import TestClient  # noqa: E402
+import pytest
+from fastapi.testclient import TestClient
 
 
 class FakeClock:

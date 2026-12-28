@@ -372,9 +372,8 @@ async def upload_small(request: Request):
 # ---------------------------------------------------------------------------
 # Tests — run: pytest 42_request_body_size_limits.py -v
 # ---------------------------------------------------------------------------
-import pytest  # noqa: E402
 
-from fastapi.testclient import TestClient  # noqa: E402
+from fastapi.testclient import TestClient
 
 client = TestClient(app, raise_server_exceptions=False)
 

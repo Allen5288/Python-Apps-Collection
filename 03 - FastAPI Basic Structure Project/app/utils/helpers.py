@@ -1,6 +1,6 @@
 import re
+from datetime import UTC, datetime
 from typing import Optional
-from datetime import datetime, timezone
 
 
 def is_valid_email(email: str) -> bool:
@@ -50,7 +50,7 @@ def generate_slug(text: str, max_length: int = 50) -> str:
 
 def utc_now() -> datetime:
     """Get current UTC datetime"""
-    return datetime.now(timezone.utc)
+    return datetime.now(UTC)
 
 
 def format_datetime(dt: datetime, format_str: str = "%Y-%m-%d %H:%M:%S") -> str:

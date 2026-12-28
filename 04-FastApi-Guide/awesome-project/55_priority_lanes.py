@@ -970,8 +970,8 @@ async def reset(
 # Tests (pytest 55_priority_lanes.py -v)
 # ---------------------------------------------------------------------------
 
-import pytest  # noqa: E402
-from fastapi.testclient import TestClient  # noqa: E402
+import pytest
+from fastapi.testclient import TestClient
 
 client = TestClient(app)
 

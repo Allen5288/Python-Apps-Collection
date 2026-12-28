@@ -66,7 +66,7 @@ Try the docs page, then the tests: pytest 36_background_tasks_register.py -v
 from __future__ import annotations
 
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from fastapi import BackgroundTasks, FastAPI
 from fastapi.responses import JSONResponse
@@ -93,7 +93,7 @@ class RegisterRequest(BaseModel):
 
 
 def _now() -> str:
-    return datetime.now(timezone.utc).isoformat()
+    return datetime.now(UTC).isoformat()
 
 
 def _send_welcome_email(email: str, name: str) -> None:
@@ -116,7 +116,7 @@ def _run_registration_task(task_id: str, email: str, name: str) -> None:
         audit_log.append(
             {"event": "user.registered", "email": email, "task_id": task_id, "at": _now()}
         )
-    except Exception as exc:  # noqa: BLE001 — the task must record, not crash
+    except Exception as exc:
         tasks[task_id]["status"] = "failed"
         tasks[task_id]["error"] = str(exc)
         audit_log.append(
@@ -180,9 +180,8 @@ async def list_tasks():
 # ---------------------------------------------------------------------------
 # Tests — run: pytest 36_background_tasks_register.py -v
 # ---------------------------------------------------------------------------
-import pytest  # noqa: E402
-
-from fastapi.testclient import TestClient  # noqa: E402
+import pytest
+from fastapi.testclient import TestClient
 
 client = TestClient(app, raise_server_exceptions=False)
 

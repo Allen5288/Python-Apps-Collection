@@ -209,9 +209,8 @@ async def streamed_text():
 # ---------------------------------------------------------------------------
 # Tests — run: pytest 37_stream_csv_export.py -v
 # ---------------------------------------------------------------------------
-import pytest  # noqa: E402
 
-from fastapi.testclient import TestClient  # noqa: E402
+from fastapi.testclient import TestClient
 
 client = TestClient(app, raise_server_exceptions=False)
 

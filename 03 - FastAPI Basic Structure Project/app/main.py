@@ -1,11 +1,12 @@
+import time
+
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-import time
 
-from .config import PROJECT_NAME, BACKEND_CORS_ORIGINS, API_V1_STR
-from .core.exceptions import CustomException
 from .api.v1.api import api_router
+from .config import API_V1_STR, BACKEND_CORS_ORIGINS, PROJECT_NAME
+from .core.exceptions import CustomException
 
 # Create FastAPI instance
 app = FastAPI(

@@ -275,7 +275,7 @@ class Bulkhead:
             await asyncio.wait_for(
                 waiter, timeout=self.config.queue_timeout_ms / 1000
             )
-        except asyncio.TimeoutError:
+        except TimeoutError:
             # wait_for cancelled the waiter future for us; just
             # take it out of the queue so a later release does
             # not try to hand a slot to a caller who has gone.
@@ -503,12 +503,11 @@ async def reset(
 # ---------------------------------------------------------------------------
 # Tests — run: pytest 50_bulkheads.py -v
 # ---------------------------------------------------------------------------
-import threading  # noqa: E402
-import time as time_module  # noqa: E402
+import threading
+import time as time_module
 
-import pytest  # noqa: E402
-
-from fastapi.testclient import TestClient  # noqa: E402
+import pytest
+from fastapi.testclient import TestClient
 
 client = TestClient(app, raise_server_exceptions=False)
 

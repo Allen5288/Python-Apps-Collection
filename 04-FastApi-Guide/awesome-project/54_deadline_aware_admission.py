@@ -921,8 +921,8 @@ async def reset(
 # Tests (pytest 54_deadline_aware_admission.py -v)
 # ---------------------------------------------------------------------------
 
-import pytest  # noqa: E402
-from fastapi.testclient import TestClient  # noqa: E402
+import pytest
+from fastapi.testclient import TestClient
 
 client = TestClient(app)
 
