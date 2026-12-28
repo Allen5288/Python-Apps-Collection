@@ -6,7 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Interactive Python & FastAPI showcase by Allen Xie — 60 numbered FastAPI modules (00–61), live GCP Cloud Run gateway, and 3,000-client Banking Domain Analytics dashboard.">
+<meta name="description" content="Interactive Python & FastAPI showcase by Allen Xie — 61 numbered FastAPI modules (00–62), live GCP Cloud Run gateway, and 3,000-client Banking Domain Analytics dashboard.">
 <link rel="icon" href="data:,">
 <title>Python Apps Collection — FastAPI &amp; Banking Analytics Showcase | Allen Xie</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -178,7 +178,7 @@
     </div>
     <nav class="nav" aria-label="Page sections">
       <a href="#projects">Projects</a>
-      <a href="#fastapi-lab">60 FastAPI Patterns</a>
+      <a href="#fastapi-lab">61 FastAPI Patterns</a>
       <a href="#banking">Banking Analytics</a>
       <a href="#arch">FastAPI Template</a>
     </nav>
@@ -201,7 +201,7 @@
 
     <div class="hero-grid">
       <div>
-        <span class="domain-tag">Python 3.13 · 60 FastAPI Production Modules · 3,000-Row Banking BI</span>
+        <span class="domain-tag">Python 3.13 · 61 FastAPI Production Modules · 3,000-Row Banking BI</span>
         <h1>Production <em>FastAPI patterns</em> &amp; real data analytics, live.</h1>
         <p class="lead">From token-bucket rate limiting (<span class="mono">429</span>), ETag caching (<span class="mono">304</span>), HMAC-SHA256 webhook verification, CSV streaming, and <span class="mono">X-Request-Id</span> structured JSON logs to a 3,000-client banking analytics pipeline — backed by a scale-to-zero Cloud Run FastAPI gateway.</p>
         <div class="hero-actions">
@@ -237,9 +237,9 @@
     </div>
     <div class="grid-2">
       <article class="card">
-        <div class="card-top"><span class="tag py">04-FastApi-Guide</span><span class="tag live">60 Modules (00–61)</span></div>
+        <div class="card-top"><span class="tag py">04-FastApi-Guide</span><span class="tag live">61 Modules (00–62)</span></div>
         <h3>FastAPI Production Handbook (<span class="mono">00</span>–<span class="mono">39</span>)</h3>
-        <p>60 self-contained FastAPI sub-applications mounted in one hub: JWT auth, SQLModel, SSE, WebSockets, rate limiting, HMAC webhooks, streaming CSV, structured logging, and ETag caching.</p>
+        <p>61 self-contained FastAPI sub-applications mounted in one hub: JWT auth, SQLModel, SSE, WebSockets, rate limiting, HMAC webhooks, streaming CSV, structured logging, and ETag caching.</p>
         <div class="stack"><span class="chip">FastAPI</span><span class="chip">Pydantic v2</span><span class="chip">Cloud Run Ready</span></div>
         <div class="path">04-FastApi-Guide/awesome-project/</div>
         <div class="card-foot"><a class="btn primary sm" href="#fastapi-lab">Open Interactive Playground ↓</a><a class="btn sm" href="https://github.com/Allen5288/Python-Apps-Collection/tree/main/04-FastApi-Guide/awesome-project" target="_blank" rel="noopener noreferrer">Code ↗</a></div>
@@ -531,7 +531,8 @@ const GUIDE_MODULES = [
   ["58", "58_backpressure.py", "Backpressure: bounded job queue with a fixed worker pool — full queue answers 503 with Retry-After computed from the observed drain rate, X-Backpressure hint on 202 and 503 alike, bounded waiting producers, client helpers honouring the signal with jitter and bounded attempts, job_id deduplication, depth / oldest-queued-age / queue-wait metrics"],
   ["59", "59_graceful_shutdown.py", "Graceful shutdown and draining: readiness flips to 503 first while liveness stays 200, propagation window still accepts pre-flip work, then new work refused with 503 + Retry-After; in-flight, queued and running work drains inside a stated bound, timeout drops/cancels with counts, second signal forces, outcome clean/timeout/forced"],
   ["60", "60_feature_flags.py", "Feature flags and kill switches: safe defaults with unknown flags failing closed, deterministic percentage rollout by stable hashing (same subject, same answer; widening only adds subjects), kill switch above allowlist in a stated precedence, a reason on every decision, strict env config with atomic reload, stale-flag detection in stats"],
-  ["61", "61_metrics_tracing.py", "Metrics and tracing basics: RED metrics per route template (rolling-window rate, 5xx error ratio, cumulative-bucket latency histogram with stated bounds and quantile estimates), cardinality guard with overflow series, W3C traceparent propagation, server/child spans, deterministic head sampling, Prometheus /metrics exposition"]
+  ["61", "61_metrics_tracing.py", "Metrics and tracing basics: RED metrics per route template (rolling-window rate, 5xx error ratio, cumulative-bucket latency histogram with stated bounds and quantile estimates), cardinality guard with overflow series, W3C traceparent propagation, server/child spans, deterministic head sampling, Prometheus /metrics exposition"],
+  ["62", "62_audit_events.py", "Structured audit events: append-only actor/action/resource/outcome trail (denied and failed attempts recorded too), tamper-evident SHA-256 hash chaining over canonical JSON, redaction of secrets and personal data before hashing, changed-fields-only diffs, fail-closed writes, retention export-then-prune with checkpoint and legal hold, trail reads/exports audited themselves"]
 ];
 
 const LAYER_INFO = {
