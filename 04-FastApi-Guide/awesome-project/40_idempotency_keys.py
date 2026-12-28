@@ -248,9 +248,8 @@ async def get_order(order_id: int):
 # ---------------------------------------------------------------------------
 # Tests — run: pytest 40_idempotency_keys.py -v
 # ---------------------------------------------------------------------------
-import pytest  # noqa: E402
-
-from fastapi.testclient import TestClient  # noqa: E402
+import pytest
+from fastapi.testclient import TestClient
 
 client = TestClient(app, raise_server_exceptions=False)
 

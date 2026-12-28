@@ -247,11 +247,9 @@ async def limits():
 # ---------------------------------------------------------------------------
 # Tests — run: pytest 43_streaming_responses.py -v
 # ---------------------------------------------------------------------------
-import time  # noqa: E402
+import time
 
-import pytest  # noqa: E402
-
-from fastapi.testclient import TestClient  # noqa: E402
+from fastapi.testclient import TestClient
 
 client = TestClient(app, raise_server_exceptions=False)
 

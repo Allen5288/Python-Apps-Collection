@@ -126,7 +126,7 @@ async def receive_order_webhook(request: Request):
 # ---------------------------------------------------------------------------
 # Tests — run: pytest 35_webhook_signatures.py -v
 # ---------------------------------------------------------------------------
-from fastapi.testclient import TestClient  # noqa: E402
+from fastapi.testclient import TestClient
 
 client = TestClient(app, raise_server_exceptions=False)
 

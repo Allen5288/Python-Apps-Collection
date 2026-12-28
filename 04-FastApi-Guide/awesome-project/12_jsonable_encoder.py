@@ -19,7 +19,7 @@ Try:
     GET /demo
 """
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from decimal import Decimal
 from uuid import UUID, uuid4
 
@@ -68,7 +68,7 @@ class Nested(BaseModel):
 @app.get("/demo")
 def demo():
     raw = {
-        "when": datetime(2026, 9, 14, 10, 0, tzinfo=timezone.utc),  # -> "2026-09-14T10:00:00Z"
+        "when": datetime(2026, 9, 14, 10, 0, tzinfo=UTC),  # -> "2026-09-14T10:00:00Z"
         "uuid": uuid4(),  # -> string
         "decimal": Decimal("19.99"),  # -> 19.99 (float) by default
         "set": {"a", "b"},  # -> list

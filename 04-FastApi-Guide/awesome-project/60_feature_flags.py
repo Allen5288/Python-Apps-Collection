@@ -250,7 +250,7 @@ def bucket_for(flag_name: str, subject_id: str) -> int:
     the input so flags bucket independently.
     """
     digest = hashlib.sha256(
-        f"{flag_name}:{subject_id}".encode("utf-8")
+        f"{flag_name}:{subject_id}".encode()
     ).digest()
     return int.from_bytes(digest[:8], "big") % 10_000
 

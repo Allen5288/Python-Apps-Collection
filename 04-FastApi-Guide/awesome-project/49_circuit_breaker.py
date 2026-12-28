@@ -492,9 +492,8 @@ async def reset(
 # ---------------------------------------------------------------------------
 # Tests — run: pytest 49_circuit_breaker.py -v
 # ---------------------------------------------------------------------------
-import pytest  # noqa: E402
-
-from fastapi.testclient import TestClient  # noqa: E402
+import pytest
+from fastapi.testclient import TestClient
 
 client = TestClient(app, raise_server_exceptions=False)
 

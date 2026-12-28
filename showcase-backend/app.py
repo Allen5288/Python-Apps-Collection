@@ -334,8 +334,10 @@ async def lifespan(app: FastAPI):
         for ex in EXAMPLES:
             try:
                 await stack.enter_async_context(ex["app"].router.lifespan_context(ex["app"]))
-            except Exception:
-                pass
+            except Exception as exc:
+                import logging
+
+                logging.getLogger(__name__).warning("Lifespan skipped for %s: %s", ex["number"], exc)
         yield
 
 

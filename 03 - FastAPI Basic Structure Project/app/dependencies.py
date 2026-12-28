@@ -1,12 +1,12 @@
-from typing import Generator
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPBearer
-from sqlalchemy.orm import Session
 from jose import JWTError, jwt
+from sqlalchemy.orm import Session
 
+from .config import ALGORITHM, SECRET_KEY
 from .database import get_db
-from .config import SECRET_KEY, ALGORITHM
 from .models import user
+
 User = user.User
 
 security = HTTPBearer()

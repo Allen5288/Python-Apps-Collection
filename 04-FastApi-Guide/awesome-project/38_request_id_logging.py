@@ -207,9 +207,8 @@ async def checkout():
 # ---------------------------------------------------------------------------
 # Tests — run: pytest 38_request_id_logging.py -v
 # ---------------------------------------------------------------------------
-import pytest  # noqa: E402
 
-from fastapi.testclient import TestClient  # noqa: E402
+from fastapi.testclient import TestClient
 
 client = TestClient(app, raise_server_exceptions=False)
 

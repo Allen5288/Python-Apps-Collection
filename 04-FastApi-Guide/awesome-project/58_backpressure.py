@@ -571,7 +571,7 @@ class JobPipeline:
                 await asyncio.wait_for(
                     self._queue.put(job), timeout=wait_seconds
                 )
-            except (asyncio.TimeoutError, TimeoutError):
+            except TimeoutError:
                 self.rejected["wait_timeout"] += 1
                 raise QueueFullError(
                     "wait_timeout", self.retry_after_seconds()
@@ -990,8 +990,8 @@ async def reset(
 # ages exact; fake send/sleep make the producer's waits exact.
 # ---------------------------------------------------------------------------
 
-import pytest  # noqa: E402
-from fastapi.testclient import TestClient  # noqa: E402
+import pytest
+from fastapi.testclient import TestClient
 
 
 class FakeClock:

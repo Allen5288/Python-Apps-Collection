@@ -30,7 +30,6 @@ import logging
 import time
 
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse
 from fastapi.routing import APIRoute
 
 logger = logging.getLogger("timed-routes")
@@ -114,7 +113,7 @@ def boom():
 # ---------------------------------------------------------------------------
 # Tests — run: pytest 34_api_route_timing.py -v
 # ---------------------------------------------------------------------------
-from fastapi.testclient import TestClient  # noqa: E402
+from fastapi.testclient import TestClient
 
 client = TestClient(app, raise_server_exceptions=False)
 

@@ -112,7 +112,7 @@ async def read_cookies_strict(cookies: Annotated[StrictCookies, Cookie()]):
 #    Declare `response: Response` and FastAPI injects a response object whose
 #    headers/cookies are merged into the final response.
 # ---------------------------------------------------------------------------
-from fastapi import Response  # noqa: E402
+from fastapi import Response
 
 
 @app.post("/cookies/set")

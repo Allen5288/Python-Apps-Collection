@@ -121,9 +121,9 @@ def test_with_fixture(auth_client: TestClient):
 # `app.dependency_overrides[original] = replacement` swaps ANY dependency,
 # e.g. a real DB session for an in-memory one, or `get_current_user` for a fake.
 # ---------------------------------------------------------------------------
-from typing import Annotated  # noqa: E402
+from typing import Annotated
 
-from fastapi import Depends, FastAPI  # noqa: E402
+from fastapi import Depends, FastAPI
 
 
 def get_current_user():
@@ -151,7 +151,7 @@ def test_dependency_override():
 # Async test with httpx.AsyncClient (needs `pytest-anyio` or `anyio` plugin:
 #   uv add --dev anyio ; pytest picks up the `anyio` marker automatically).
 # ---------------------------------------------------------------------------
-import httpx  # noqa: E402
+import httpx
 
 anyio_available = pytest.importorskip("anyio", reason="anyio pytest plugin not installed")
 

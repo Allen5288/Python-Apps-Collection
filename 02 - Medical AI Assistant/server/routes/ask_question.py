@@ -1,15 +1,16 @@
+import os
+from typing import List, Optional
+
 from fastapi import APIRouter, Form
 from fastapi.responses import JSONResponse
+from langchain.schema import BaseRetriever
+from langchain_core.documents import Document
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
+from logger import logger
 from modules.llm import get_llm_chain
 from modules.query_handlers import query_chain
-from langchain_core.documents import Document
-from langchain.schema import BaseRetriever
-from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from pinecone import Pinecone
 from pydantic import Field
-from typing import List, Optional
-from logger import logger
-import os
 
 router = APIRouter()
 
@@ -54,4 +55,4 @@ async def ask_question(question: str = Form(...)):
 
     except Exception as e:
         logger.exception("Error processing question")
-        return JSONResponse(status_code=500, content={"error": str(e)})
+        return JSONResponse(status_code=500, content={"error": "Failed to process question"})
