@@ -6,7 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Interactive Python & FastAPI showcase by Allen Xie — 63 numbered FastAPI modules (00–64), live GCP Cloud Run gateway, and 3,000-client Banking Domain Analytics dashboard.">
+<meta name="description" content="Interactive Python & FastAPI showcase by Allen Xie — 64 numbered FastAPI modules (00–65), live GCP Cloud Run gateway, and 3,000-client Banking Domain Analytics dashboard.">
 <link rel="icon" href="data:,">
 <title>Python Apps Collection — FastAPI &amp; Banking Analytics Showcase | Allen Xie</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -201,7 +201,7 @@
 
     <div class="hero-grid">
       <div>
-        <span class="domain-tag">Python 3.13 · 62 FastAPI Production Modules · 3,000-Row Banking BI</span>
+        <span class="domain-tag">Python 3.13 · 63 FastAPI Production Modules · 3,000-Row Banking BI</span>
         <h1>Production <em>FastAPI patterns</em> &amp; real data analytics, live.</h1>
         <p class="lead">From token-bucket rate limiting (<span class="mono">429</span>), ETag caching (<span class="mono">304</span>), HMAC-SHA256 webhook verification, CSV streaming, and <span class="mono">X-Request-Id</span> structured JSON logs to a 3,000-client banking analytics pipeline — backed by a scale-to-zero Cloud Run FastAPI gateway.</p>
         <div class="hero-actions">
@@ -237,9 +237,9 @@
     </div>
     <div class="grid-2">
       <article class="card">
-        <div class="card-top"><span class="tag py">04-FastApi-Guide</span><span class="tag live">63 Modules (00–64)</span></div>
+        <div class="card-top"><span class="tag py">04-FastApi-Guide</span><span class="tag live">64 Modules (00–65)</span></div>
         <h3>FastAPI Production Handbook (<span class="mono">00</span>–<span class="mono">39</span>)</h3>
-        <p>63 self-contained FastAPI sub-applications mounted in one hub: JWT auth, SQLModel, SSE, WebSockets, rate limiting, HMAC webhooks, streaming CSV, structured logging, and ETag caching.</p>
+        <p>64 self-contained FastAPI sub-applications mounted in one hub: JWT auth, SQLModel, SSE, WebSockets, rate limiting, HMAC webhooks, streaming CSV, structured logging, and ETag caching.</p>
         <div class="stack"><span class="chip">FastAPI</span><span class="chip">Pydantic v2</span><span class="chip">Cloud Run Ready</span></div>
         <div class="path">04-FastApi-Guide/awesome-project/</div>
         <div class="card-foot"><a class="btn primary sm" href="#fastapi-lab">Open Interactive Playground ↓</a><a class="btn sm" href="https://github.com/Allen5288/Python-Apps-Collection/tree/main/04-FastApi-Guide/awesome-project" target="_blank" rel="noopener noreferrer">Code ↗</a></div>
@@ -534,7 +534,8 @@ const GUIDE_MODULES = [
   ["61", "61_metrics_tracing.py", "Metrics and tracing basics: RED metrics per route template (rolling-window rate, 5xx error ratio, cumulative-bucket latency histogram with stated bounds and quantile estimates), cardinality guard with overflow series, W3C traceparent propagation, server/child spans, deterministic head sampling, Prometheus /metrics exposition"],
   ["62", "62_audit_events.py", "Structured audit events: append-only actor/action/resource/outcome trail (denied and failed attempts recorded too), tamper-evident SHA-256 hash chaining over canonical JSON, redaction of secrets and personal data before hashing, changed-fields-only diffs, fail-closed writes, retention export-then-prune with checkpoint and legal hold, trail reads/exports audited themselves"],
   ["63", "63_configuration_secrets.py", "Configuration and secrets: typed settings parsed once from APP_* env vars, fail-fast with every problem listed (production refuses missing/weak secrets, debug, wildcard CORS, unknown-variable typos; dev uses labelled placeholders), secrets from env or mounted files with provenance, placeholders-only .env.example, SecretStr redaction with metadata-only effective-config dump and log scrubbing, key rotation with a stated overlap window (previous-slot use counted and flagged, expiry enforced), atomic config reload"],
-  ["64", "64_database_migrations.py", "Database migrations and schema evolution: versioned migrations recorded with SHA-256 checksums (idempotent re-runs, edited applied migrations refused, one transaction per step), single-row migrator lock with owner and expiry, expand/backfill/contract column rename with dual-write/dual-read and the contract step refusing until the backfill verifies clean, bounded idempotent resumable backfill batches with missing/mismatched verification, dry-run plan naming data-losing steps, honest rollback (irreversible down steps need explicit allow_data_loss), readiness 503 while schema is behind"]
+  ["64", "64_database_migrations.py", "Database migrations and schema evolution: versioned migrations recorded with SHA-256 checksums (idempotent re-runs, edited applied migrations refused, one transaction per step), single-row migrator lock with owner and expiry, expand/backfill/contract column rename with dual-write/dual-read and the contract step refusing until the backfill verifies clean, bounded idempotent resumable backfill batches with missing/mismatched verification, dry-run plan naming data-losing steps, honest rollback (irreversible down steps need explicit allow_data_loss), readiness 503 while schema is behind"],
+  ["65", "65_transactions_isolation.py", "Transactions and isolation: atomic transfer (debit + credit + ledger entries, integer cents, forced-failure rollback, transfer_id replay instead of double-apply), lost-update fixes (atomic increments, optimistic version-column locking with 409 on stale save, pessimistic BEGIN IMMEDIATE / SELECT FOR UPDATE), isolation levels as allowed anomalies with the SQLite mapping, sorted-id lock ordering plus bounded whole-transaction retry, savepoints for partial batch rollback"],
 ];
 
 const LAYER_INFO = {
